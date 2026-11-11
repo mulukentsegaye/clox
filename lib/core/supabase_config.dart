@@ -38,6 +38,7 @@ class SupabaseConfig {
     try {
       await Supabase.initialize(
         url: supabaseUrl,
+        // ignore: deprecated_member_use
         anonKey: supabaseAnonKey,
       );
       debugPrint('✅ Supabase initialized successfully.');

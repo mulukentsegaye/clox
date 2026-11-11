@@ -30,6 +30,12 @@ class _CourseDetailViewState extends State<CourseDetailView>
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
+    // Listen to tab switches to synchronize FAB and active tab state
+    _tabController.addListener(() {
+      if (mounted && !_tabController.indexIsChanging) {
+        setState(() {});
+      }
+    });
   }
 
   @override
@@ -100,6 +106,7 @@ class _CourseDetailViewState extends State<CourseDetailView>
         }
 
         final percentage = course.progressPercentage;
+        final isChaptersTab = _tabController.index == 0;
 
         return Scaffold(
           appBar: AppBar(
@@ -136,7 +143,7 @@ class _CourseDetailViewState extends State<CourseDetailView>
           ),
           body: Column(
             children: [
-              // Flat Header Overview Strip
+              // Flat Header Progress Strip
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
@@ -227,8 +234,8 @@ class _CourseDetailViewState extends State<CourseDetailView>
                   _showAddTaskDialog(course);
                 }
               },
-              tooltip: _tabController.index == 0 ? 'Add Chapter' : 'Add Deliverable',
-              child: const Icon(Icons.add, size: 22),
+              tooltip: isChaptersTab ? 'Add Chapter' : 'Add Deliverable',
+              child: Icon(isChaptersTab ? Icons.add : Icons.add_task, size: 22),
             ),
           ),
         );
@@ -272,25 +279,58 @@ class _CourseDetailViewState extends State<CourseDetailView>
       );
     }
 
-    return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 80),
-      itemCount: sortedChapters.length,
-      itemBuilder: (context, index) {
-        final chapter = sortedChapters[index];
-        return ChapterTile(
-          chapter: chapter,
-          onToggle: (completed) {
-            widget.controller.toggleChapter(
-              courseId: course.id,
-              chapterId: chapter.id,
-              isCompleted: completed,
-            );
-          },
-          onDelete: () {
-            widget.controller.deleteChapter(course.id, chapter.id);
-          },
-        );
-      },
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
+      children: [
+        // Action row
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'STUDY CHECKLIST',
+                style: AppTheme.monoStyle(
+                  color: AppTheme.subtleText,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.5,
+                ),
+              ),
+              GestureDetector(
+                onTap: () => _showAddChapterDialog(course),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+                  child: Text(
+                    '+ Add Chapter',
+                    style: AppTheme.displayStyle(
+                      color: AppTheme.emerald,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        ...sortedChapters.map((chapter) {
+          return ChapterTile(
+            key: ValueKey(chapter.id),
+            chapter: chapter,
+            onToggle: (completed) {
+              widget.controller.toggleChapter(
+                courseId: course.id,
+                chapterId: chapter.id,
+                isCompleted: completed,
+              );
+            },
+            onDelete: () {
+              widget.controller.deleteChapter(course.id, chapter.id);
+            },
+          );
+        }),
+      ],
     );
   }
 
@@ -330,25 +370,58 @@ class _CourseDetailViewState extends State<CourseDetailView>
       );
     }
 
-    return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 80),
-      itemCount: sortedTasks.length,
-      itemBuilder: (context, index) {
-        final task = sortedTasks[index];
-        return TaskTile(
-          task: task,
-          onToggle: (completed) {
-            widget.controller.toggleTask(
-              courseId: course.id,
-              taskId: task.id,
-              isCompleted: completed,
-            );
-          },
-          onDelete: () {
-            widget.controller.deleteTask(course.id, task.id);
-          },
-        );
-      },
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
+      children: [
+        // Action row
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'UPCOMING DEADLINES',
+                style: AppTheme.monoStyle(
+                  color: AppTheme.subtleText,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.5,
+                ),
+              ),
+              GestureDetector(
+                onTap: () => _showAddTaskDialog(course),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+                  child: Text(
+                    '+ Add Deliverable',
+                    style: AppTheme.displayStyle(
+                      color: AppTheme.emerald,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        ...sortedTasks.map((task) {
+          return TaskTile(
+            key: ValueKey(task.id),
+            task: task,
+            onToggle: (completed) {
+              widget.controller.toggleTask(
+                courseId: course.id,
+                taskId: task.id,
+                isCompleted: completed,
+              );
+            },
+            onDelete: () {
+              widget.controller.deleteTask(course.id, task.id);
+            },
+          );
+        }),
+      ],
     );
   }
 }

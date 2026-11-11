@@ -33,10 +33,10 @@ void main() {
     final twoDaysAgo = today.subtract(const Duration(days: 2));
 
     expect(DateFormatter.getCountdownLabel(today), 'Due today');
-    expect(DateFormatter.getCountdownLabel(tomorrow), '1d left');
-    expect(DateFormatter.getCountdownLabel(fourDaysLater), '4d left');
-    expect(DateFormatter.getCountdownLabel(twoDaysAgo), '2d overdue');
-    expect(DateFormatter.getCountdownLabel(tomorrow, isCompleted: true), 'Done');
+    expect(DateFormatter.getCountdownLabel(tomorrow), '1 day left');
+    expect(DateFormatter.getCountdownLabel(fourDaysLater), '4 days left');
+    expect(DateFormatter.getCountdownLabel(twoDaysAgo), '2 days overdue');
+    expect(DateFormatter.getCountdownLabel(tomorrow, isCompleted: true), 'Completed');
   });
 
   testWidgets('Renders S-Tracker Dashboard with enrolled courses', (WidgetTester tester) async {

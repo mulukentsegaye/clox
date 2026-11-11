@@ -22,44 +22,34 @@ class DateFormatter {
     return target.difference(today).inDays;
   }
 
-  /// Clean, concise countdown string that never overflows in badges.
+  /// Clean, readable countdown label.
+  /// Examples: 'Due today', '1 day left', '4 days left', '2 days overdue', 'Completed'.
   static String getCountdownLabel(DateTime dueDate, {bool isCompleted = false}) {
-    if (isCompleted) return 'Done';
+    if (isCompleted) return 'Completed';
 
     final days = getDaysDifference(dueDate);
 
     if (days < -1) {
-      return '${-days}d overdue';
+      return '${-days} days overdue';
     } else if (days == -1) {
-      return '1d overdue';
+      return '1 day overdue';
     } else if (days == 0) {
       return 'Due today';
     } else if (days == 1) {
-      return '1d left';
+      return '1 day left';
     } else {
-      return '${days}d left';
+      return '$days days left';
     }
   }
 
-  /// Detailed string for headers/tooltips.
-  static String getDetailedCountdown(DateTime dueDate, {bool isCompleted = false}) {
-    if (isCompleted) return 'Completed';
-    final days = getDaysDifference(dueDate);
-    if (days < -1) return '${-days} days overdue';
-    if (days == -1) return '1 day overdue';
-    if (days == 0) return 'Due today';
-    if (days == 1) return '1 day left';
-    return '$days days left';
-  }
-
-  /// Returns true if the task is due soon (today or within 3 days).
+  /// Returns true if the task is due soon (today or within 3 days) and not completed.
   static bool isUrgent(DateTime dueDate, {bool isCompleted = false}) {
     if (isCompleted) return false;
     final days = getDaysDifference(dueDate);
     return days >= 0 && days <= 3;
   }
 
-  /// Returns true if overdue.
+  /// Returns true if deadline has passed and not completed.
   static bool isOverdue(DateTime dueDate, {bool isCompleted = false}) {
     if (isCompleted) return false;
     final days = getDaysDifference(dueDate);

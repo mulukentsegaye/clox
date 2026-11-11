@@ -21,138 +21,140 @@ class TaskTile extends StatelessWidget {
     final isUrgent = task.isUrgent;
     final isOverdue = task.isOverdue;
 
-    return PressableScale(
-      onTap: () => onToggle(!isDone),
-      pressedScale: 0.985,
-      pressedOpacity: 0.93,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        decoration: BoxDecoration(
-          color: isDone ? AppTheme.surface.withValues(alpha: 0.5) : AppTheme.surface,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: isUrgent && !isDone
-                ? AppTheme.emeraldBorder
-                : isDone
-                    ? AppTheme.borderSubtle
-                    : AppTheme.border,
-            width: 1,
-          ),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
+        color: isDone ? AppTheme.surface.withValues(alpha: 0.5) : AppTheme.surface,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: isUrgent && !isDone
+              ? AppTheme.emeraldBorder
+              : isDone
+                  ? AppTheme.borderSubtle
+                  : AppTheme.border,
+          width: 1,
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Minimalist Flat Checkbox
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 140),
-                curve: Curves.easeOutCubic,
-                width: 20,
-                height: 20,
-                decoration: BoxDecoration(
-                  color: isDone ? AppTheme.emerald : Colors.transparent,
-                  borderRadius: BorderRadius.circular(5),
-                  border: Border.all(
-                    color: isDone ? AppTheme.emerald : AppTheme.subtleText,
-                    width: 1.5,
+      ),
+      child: PressableScale(
+        onTap: () => onToggle(!isDone),
+        borderRadius: BorderRadius.circular(10),
+        pressedScale: 0.985,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Minimalist Flat Checkbox
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 140),
+                  curve: Curves.easeOutCubic,
+                  width: 20,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    color: isDone ? AppTheme.emerald : Colors.transparent,
+                    borderRadius: BorderRadius.circular(5),
+                    border: Border.all(
+                      color: isDone ? AppTheme.emerald : AppTheme.subtleText,
+                      width: 1.5,
+                    ),
                   ),
+                  child: isDone
+                      ? const Icon(
+                          Icons.check,
+                          size: 14,
+                          color: AppTheme.alabaster,
+                        )
+                      : null,
                 ),
-                child: isDone
-                    ? const Icon(
-                        Icons.check,
-                        size: 14,
-                        color: AppTheme.alabaster,
-                      )
-                    : null,
               ),
-            ),
-            const SizedBox(width: 12),
+              const SizedBox(width: 12),
 
-            // Deliverable Body
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Type & Due Date meta row (JetBrains Mono)
-                  Row(
-                    children: [
-                      Icon(
-                        task.type.icon,
-                        size: 13,
-                        color: isDone
-                            ? AppTheme.subtleText
-                            : isUrgent
-                                ? AppTheme.emerald
-                                : AppTheme.mutedText,
-                      ),
-                      const SizedBox(width: 5),
-                      Text(
-                        task.type.label.toUpperCase(),
-                        style: AppTheme.monoStyle(
+              // Deliverable Body
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Type & Due Date meta row
+                    Row(
+                      children: [
+                        Icon(
+                          task.type.icon,
+                          size: 13,
                           color: isDone
                               ? AppTheme.subtleText
                               : isUrgent
                                   ? AppTheme.emerald
                                   : AppTheme.mutedText,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.4,
                         ),
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          '• ${task.formattedDate}',
-                          overflow: TextOverflow.ellipsis,
+                        const SizedBox(width: 5),
+                        Text(
+                          task.type.label.toUpperCase(),
                           style: AppTheme.monoStyle(
-                            color: AppTheme.subtleText,
+                            color: isDone
+                                ? AppTheme.subtleText
+                                : isUrgent
+                                    ? AppTheme.emerald
+                                    : AppTheme.mutedText,
                             fontSize: 10,
-                            fontWeight: FontWeight.w500,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.4,
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 5),
-
-                  // Deliverable Title (DM Sans)
-                  Text(
-                    task.title,
-                    style: AppTheme.bodyStyle(
-                      color: isDone ? AppTheme.mutedText : AppTheme.alabaster,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                    ).copyWith(
-                      decoration: isDone ? TextDecoration.lineThrough : null,
-                      decorationColor: AppTheme.subtleText,
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            '• ${task.formattedDate}',
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTheme.monoStyle(
+                              color: AppTheme.subtleText,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  const SizedBox(height: 8),
+                    const SizedBox(height: 5),
 
-                  // Countdown Badge (JetBrains Mono)
-                  _buildCountdownBadge(isDone, isUrgent, isOverdue),
-                ],
-              ),
-            ),
+                    // Deliverable Title
+                    Text(
+                      task.title,
+                      style: AppTheme.bodyStyle(
+                        color: isDone ? AppTheme.mutedText : AppTheme.alabaster,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ).copyWith(
+                        decoration: isDone ? TextDecoration.lineThrough : null,
+                        decorationColor: AppTheme.subtleText,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
 
-            // Delete Action
-            SizedBox(
-              width: 24,
-              height: 24,
-              child: IconButton(
-                icon: const Icon(
-                  Icons.close,
-                  size: 15,
-                  color: AppTheme.subtleText,
+                    // Countdown Badge
+                    _buildCountdownBadge(isDone, isUrgent, isOverdue),
+                  ],
                 ),
-                padding: EdgeInsets.zero,
-                splashRadius: 14,
-                onPressed: onDelete,
               ),
-            ),
-          ],
+
+              // Delete Action
+              SizedBox(
+                width: 28,
+                height: 28,
+                child: IconButton(
+                  icon: const Icon(
+                    Icons.close,
+                    size: 15,
+                    color: AppTheme.subtleText,
+                  ),
+                  padding: EdgeInsets.zero,
+                  splashRadius: 14,
+                  onPressed: onDelete,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
