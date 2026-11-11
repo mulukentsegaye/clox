@@ -8,7 +8,7 @@ import '../models/task_model.dart';
 import 'tracker_repository.dart';
 
 class LocalTrackerService implements TrackerRepository {
-  static const String _storageKey = 's_tracker_local_courses_v1';
+  static const String _storageKey = 's_tracker_user_courses_v1';
   final List<CourseModel> _courses = [];
   bool _initialized = false;
 
@@ -21,138 +21,22 @@ class LocalTrackerService implements TrackerRepository {
       final prefs = await SharedPreferences.getInstance();
       final rawJson = prefs.getString(_storageKey);
 
-      if (rawJson != null && rawJson.isNotEmpty) {
+      if (rawJson != null && rawJson.trim().isNotEmpty) {
         final List<dynamic> decoded = jsonDecode(rawJson);
         _courses.clear();
         for (final item in decoded) {
           _courses.add(CourseModel.fromJson(item as Map<String, dynamic>));
         }
       } else {
-        _initSeedData();
-        await _persist();
+        // Clean initial state: no demo data
+        _courses.clear();
       }
     } catch (e) {
       debugPrint('⚠️ LocalTrackerService: error loading stored courses: $e');
-      if (_courses.isEmpty) {
-        _initSeedData();
-      }
+      _courses.clear();
     } finally {
       _initialized = true;
     }
-  }
-
-  void _initSeedData() {
-    final now = DateTime.now();
-
-    const c1Id = 'module-cs301';
-    const c2Id = 'module-math220';
-    const c3Id = 'module-ai410';
-
-    _courses.addAll([
-      CourseModel(
-        id: c1Id,
-        name: 'Data Structures & Algorithms',
-        code: 'CS 301',
-        colorHex: '#00E599',
-        createdAt: now.subtract(const Duration(days: 30)),
-        chapters: const [
-          ChapterModel(id: 'ch1', courseId: c1Id, title: 'Complexity & Big-O Notation', chapterNumber: 1, isCompleted: true),
-          ChapterModel(id: 'ch2', courseId: c1Id, title: 'Arrays, Stacks, and Queues', chapterNumber: 2, isCompleted: true),
-          ChapterModel(id: 'ch3', courseId: c1Id, title: 'Trees & Binary Search Trees', chapterNumber: 3, isCompleted: true),
-          ChapterModel(id: 'ch4', courseId: c1Id, title: 'Graph Traversals (BFS & DFS)', chapterNumber: 4, isCompleted: false),
-          ChapterModel(id: 'ch5', courseId: c1Id, title: 'Dynamic Programming Fundamentals', chapterNumber: 5, isCompleted: false),
-          ChapterModel(id: 'ch6', courseId: c1Id, title: 'Greedy Algorithms & Shortest Path', chapterNumber: 6, isCompleted: false),
-        ],
-        tasks: [
-          TaskModel(
-            id: 't1',
-            courseId: c1Id,
-            title: 'Problem Set 4: Graph Search',
-            type: DeliverableType.assignment,
-            dueDate: now.add(const Duration(days: 2)),
-            isCompleted: false,
-          ),
-          TaskModel(
-            id: 't2',
-            courseId: c1Id,
-            title: 'Midterm Examination',
-            type: DeliverableType.midExam,
-            dueDate: now.add(const Duration(days: 6)),
-            isCompleted: false,
-          ),
-          TaskModel(
-            id: 't3',
-            courseId: c1Id,
-            title: 'Final Capstone Project',
-            type: DeliverableType.finalExam,
-            dueDate: now.add(const Duration(days: 24)),
-            isCompleted: false,
-          ),
-        ],
-      ),
-      CourseModel(
-        id: c2Id,
-        name: 'Probability & Linear Algebra',
-        code: 'MATH 220',
-        colorHex: '#10B981',
-        createdAt: now.subtract(const Duration(days: 25)),
-        chapters: const [
-          ChapterModel(id: 'ch7', courseId: c2Id, title: 'Vector Spaces & Subspaces', chapterNumber: 1, isCompleted: true),
-          ChapterModel(id: 'ch8', courseId: c2Id, title: 'Matrix Factorization & SVD', chapterNumber: 2, isCompleted: true),
-          ChapterModel(id: 'ch9', courseId: c2Id, title: 'Conditional Probability & Bayes', chapterNumber: 3, isCompleted: false),
-          ChapterModel(id: 'ch10', courseId: c2Id, title: 'Random Variables & Distributions', chapterNumber: 4, isCompleted: false),
-        ],
-        tasks: [
-          TaskModel(
-            id: 't4',
-            courseId: c2Id,
-            title: 'Weekly Quiz: Matrix Inversion',
-            type: DeliverableType.quiz,
-            dueDate: now.add(const Duration(days: 1)),
-            isCompleted: false,
-          ),
-          TaskModel(
-            id: 't5',
-            courseId: c2Id,
-            title: 'Midterm 2 (Vectors & SVD)',
-            type: DeliverableType.midExam,
-            dueDate: now.add(const Duration(days: 11)),
-            isCompleted: false,
-          ),
-        ],
-      ),
-      CourseModel(
-        id: c3Id,
-        name: 'Applied Machine Learning',
-        code: 'AI 410',
-        colorHex: '#059669',
-        createdAt: now.subtract(const Duration(days: 15)),
-        chapters: const [
-          ChapterModel(id: 'ch11', courseId: c3Id, title: 'Linear & Logistic Regression', chapterNumber: 1, isCompleted: true),
-          ChapterModel(id: 'ch12', courseId: c3Id, title: 'Neural Networks & Backprop', chapterNumber: 2, isCompleted: false),
-          ChapterModel(id: 'ch13', courseId: c3Id, title: 'Convolutional Networks for Vision', chapterNumber: 3, isCompleted: false),
-          ChapterModel(id: 'ch14', courseId: c3Id, title: 'Transformer Architectures & Attention', chapterNumber: 4, isCompleted: false),
-        ],
-        tasks: [
-          TaskModel(
-            id: 't6',
-            courseId: c3Id,
-            title: 'Lab 2: PyTorch Model Training',
-            type: DeliverableType.assignment,
-            dueDate: now.add(const Duration(days: 4)),
-            isCompleted: false,
-          ),
-          TaskModel(
-            id: 't7',
-            courseId: c3Id,
-            title: 'Final Comprehensive Exam',
-            type: DeliverableType.finalExam,
-            dueDate: now.add(const Duration(days: 30)),
-            isCompleted: false,
-          ),
-        ],
-      ),
-    ]);
   }
 
   Future<void> _persist() async {
@@ -167,7 +51,7 @@ class LocalTrackerService implements TrackerRepository {
 
   String _generateId() {
     final rand = Random();
-    return 'mod-${DateTime.now().millisecondsSinceEpoch}-${rand.nextInt(99999)}';
+    return 'c-${DateTime.now().millisecondsSinceEpoch}-${rand.nextInt(99999)}';
   }
 
   @override

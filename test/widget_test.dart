@@ -1,11 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:s_tracker/core/utils/date_formatter.dart';
 import 'package:s_tracker/models/course_model.dart';
 import 'package:s_tracker/models/chapter_model.dart';
+import 'package:s_tracker/models/task_model.dart';
 import 'package:s_tracker/services/local_tracker_service.dart';
 import 'package:s_tracker/state/tracker_controller.dart';
 import 'package:s_tracker/main.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   setUp(() {
@@ -15,12 +16,12 @@ void main() {
   test('Course progress calculation formula is accurate', () {
     final course = CourseModel(
       id: 'c1',
-      name: 'Test Course',
-      chapters: [
-        const ChapterModel(id: '1', courseId: 'c1', title: 'Ch 1', isCompleted: true),
-        const ChapterModel(id: '2', courseId: 'c1', title: 'Ch 2', isCompleted: true),
-        const ChapterModel(id: '3', courseId: 'c1', title: 'Ch 3', isCompleted: false),
-        const ChapterModel(id: '4', courseId: 'c1', title: 'Ch 4', isCompleted: false),
+      name: 'Compiler Design',
+      chapters: const [
+        ChapterModel(id: '1', courseId: 'c1', title: 'Lexical Analysis', isCompleted: true),
+        ChapterModel(id: '2', courseId: 'c1', title: 'Parsing & ASTs', isCompleted: true),
+        ChapterModel(id: '3', courseId: 'c1', title: 'Semantic Analysis', isCompleted: false),
+        ChapterModel(id: '4', courseId: 'c1', title: 'Code Generation', isCompleted: false),
       ],
     );
 
@@ -44,7 +45,48 @@ void main() {
     expect(DateFormatter.getCountdownLabel(tomorrow, isCompleted: true), 'DONE');
   });
 
-  testWidgets('Renders S-Tracker Dashboard with local storage', (WidgetTester tester) async {
+  test('LocalTrackerService starts completely empty with no demo data', () async {
+    final repository = LocalTrackerService();
+    final initialCourses = await repository.getCoursesWithDetails();
+    expect(initialCourses.isEmpty, true);
+
+    // Create a new real course
+    final newCourse = await repository.createCourse(
+      name: 'Distributed Systems',
+      code: 'CS 452',
+      initialChapters: 4,
+    );
+
+    expect(newCourse.name, 'Distributed Systems');
+    expect(newCourse.code, 'CS 452');
+    expect(newCourse.chapters.length, 4);
+    expect(newCourse.progressPercentage, 0.0);
+
+    // Toggle completion of first chapter
+    await repository.toggleChapterCompletion(
+      chapterId: newCourse.chapters.first.id,
+      isCompleted: true,
+    );
+
+    final coursesAfterToggle = await repository.getCoursesWithDetails();
+    expect(coursesAfterToggle.first.completedChapters, 1);
+    expect(coursesAfterToggle.first.progressPercentage, 25.0);
+
+    // Add deliverable
+    final task = await repository.addTask(
+      courseId: newCourse.id,
+      title: 'Lab 1: Raft Consensus',
+      type: DeliverableType.assignment,
+      dueDate: DateTime.now().add(const Duration(days: 2)),
+    );
+
+    final coursesAfterTask = await repository.getCoursesWithDetails();
+    expect(coursesAfterTask.first.tasks.length, 1);
+    expect(coursesAfterTask.first.tasks.first.title, 'Lab 1: Raft Consensus');
+    expect(coursesAfterTask.first.nextTaskDue?.id, task.id);
+  });
+
+  testWidgets('Renders clean empty dashboard when no courses are added', (WidgetTester tester) async {
     final repository = LocalTrackerService();
     final controller = TrackerController(repository: repository);
 
@@ -53,6 +95,7 @@ void main() {
 
     expect(find.text('SYS_TRACKER // v2.6'), findsOneWidget);
     expect(find.text('ACADEMICS'), findsOneWidget);
-    expect(find.textContaining('ENROLLED COURSES'), findsOneWidget);
+    expect(find.text('// NO_MODULES_INITIALIZED'), findsOneWidget);
+    expect(find.text('[ + INITIALIZE MODULE ]'), findsOneWidget);
   });
 }

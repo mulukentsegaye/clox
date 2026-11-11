@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../core/theme.dart';
-import '../../models/course_model.dart';
-import '../../state/tracker_controller.dart';
+import '../core/theme.dart';
+import '../models/course_model.dart';
+import '../state/tracker_controller.dart';
 import 'widgets/add_chapter_dialog.dart';
 import 'widgets/add_task_dialog.dart';
 import 'widgets/chapter_tile.dart';

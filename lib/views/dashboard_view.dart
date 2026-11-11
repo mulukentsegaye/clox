@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../core/theme.dart';
-import '../../models/course_model.dart';
-import '../../state/tracker_controller.dart';
+import '../core/theme.dart';
+import '../models/course_model.dart';
+import '../state/tracker_controller.dart';
 import 'course_detail_view.dart';
 import 'widgets/add_course_dialog.dart';
 import 'widgets/course_card.dart';
