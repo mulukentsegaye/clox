@@ -42,18 +42,18 @@ class _DashboardViewState extends State<DashboardView> {
           borderRadius: BorderRadius.circular(12),
           side: const BorderSide(color: AppTheme.border),
         ),
-        title: const Text(
+        title: Text(
           'Delete Course',
-          style: TextStyle(color: AppTheme.alabaster, fontSize: 16, fontWeight: FontWeight.w600),
+          style: AppTheme.displayStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
         content: Text(
           'Delete "${course.name}"? Chapters and deliverables will be removed.',
-          style: const TextStyle(color: AppTheme.mutedText, fontSize: 13),
+          style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel', style: TextStyle(color: AppTheme.mutedText, fontSize: 13)),
+            child: Text('Cancel', style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 13)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -102,11 +102,7 @@ class _DashboardViewState extends State<DashboardView> {
                 const SizedBox(width: 8),
                 Text(
                   SupabaseConfig.isConfigured ? 'Supabase Connected' : 'Local Storage Mode',
-                  style: const TextStyle(
-                    color: AppTheme.alabaster,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: AppTheme.displayStyle(fontSize: 16, fontWeight: FontWeight.w700),
                 ),
               ],
             ),
@@ -115,7 +111,7 @@ class _DashboardViewState extends State<DashboardView> {
               SupabaseConfig.isConfigured
                   ? 'Active backend: ${SupabaseConfig.supabaseUrl}'
                   : 'Currently operating locally with instant in-memory storage. To connect live Supabase, configure "lib/core/supabase_config.dart".',
-              style: const TextStyle(color: AppTheme.mutedText, fontSize: 13, height: 1.4),
+              style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 13, height: 1.4),
             ),
             const SizedBox(height: 18),
             SizedBox(
@@ -161,23 +157,22 @@ class _DashboardViewState extends State<DashboardView> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Column(
+                              Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
                                     'ACADEMICS',
-                                    style: TextStyle(
+                                    style: AppTheme.monoStyle(
                                       color: AppTheme.subtleText,
                                       fontSize: 10,
                                       fontWeight: FontWeight.w700,
                                       letterSpacing: 1.2,
                                     ),
                                   ),
-                                  SizedBox(height: 2),
+                                  const SizedBox(height: 2),
                                   Text(
                                     'S-Tracker',
-                                    style: TextStyle(
-                                      color: AppTheme.alabaster,
+                                    style: AppTheme.displayStyle(
                                       fontSize: 22,
                                       fontWeight: FontWeight.w800,
                                       letterSpacing: -0.4,
@@ -212,7 +207,7 @@ class _DashboardViewState extends State<DashboardView> {
                                       const SizedBox(width: 6),
                                       Text(
                                         SupabaseConfig.isConfigured ? 'Supabase' : 'Local',
-                                        style: const TextStyle(
+                                        style: AppTheme.monoStyle(
                                           color: AppTheme.mutedText,
                                           fontSize: 10,
                                           fontWeight: FontWeight.w600,
@@ -269,7 +264,7 @@ class _DashboardViewState extends State<DashboardView> {
                             children: [
                               Text(
                                 'ENROLLED COURSES (${courses.length})',
-                                style: const TextStyle(
+                                style: AppTheme.monoStyle(
                                   color: AppTheme.subtleText,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
@@ -278,11 +273,11 @@ class _DashboardViewState extends State<DashboardView> {
                               ),
                               GestureDetector(
                                 onTap: _showAddCourseDialog,
-                                child: const Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
                                   child: Text(
                                     '+ Add Course',
-                                    style: TextStyle(
+                                    style: AppTheme.displayStyle(
                                       color: AppTheme.emerald,
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
@@ -318,19 +313,18 @@ class _DashboardViewState extends State<DashboardView> {
                             children: [
                               const Icon(Icons.school_outlined, size: 40, color: AppTheme.subtleText),
                               const SizedBox(height: 12),
-                              const Text(
+                              Text(
                                 'No courses enrolled',
-                                style: TextStyle(
-                                  color: AppTheme.alabaster,
+                                style: AppTheme.displayStyle(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                               const SizedBox(height: 6),
-                              const Text(
+                              Text(
                                 'Add a subject to track chapter progress and assignments.',
                                 textAlign: TextAlign.center,
-                                style: TextStyle(color: AppTheme.mutedText, fontSize: 12),
+                                style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 12),
                               ),
                               const SizedBox(height: 16),
                               OutlinedButton(
@@ -392,7 +386,7 @@ class _DashboardViewState extends State<DashboardView> {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: AppTheme.monoStyle(
             color: AppTheme.subtleText,
             fontSize: 9,
             fontWeight: FontWeight.w700,
@@ -404,7 +398,7 @@ class _DashboardViewState extends State<DashboardView> {
           fit: BoxFit.scaleDown,
           child: Text(
             value,
-            style: TextStyle(
+            style: AppTheme.monoStyle(
               color: valueColor ?? AppTheme.alabaster,
               fontSize: 17,
               fontWeight: FontWeight.w700,

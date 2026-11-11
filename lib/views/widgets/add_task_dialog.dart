@@ -91,18 +91,17 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
             ),
             const SizedBox(height: 16),
 
-            const Text(
+            Text(
               'New Deliverable',
-              style: TextStyle(
-                color: AppTheme.alabaster,
+              style: AppTheme.displayStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 4),
-            const Text(
+            Text(
               'Add assignments, quizzes, or exams with deadline tracking.',
-              style: TextStyle(color: AppTheme.mutedText, fontSize: 12),
+              style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 12),
             ),
             const SizedBox(height: 16),
 
@@ -110,7 +109,7 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
             TextFormField(
               controller: _titleController,
               autofocus: true,
-              style: const TextStyle(color: AppTheme.alabaster, fontSize: 13),
+              style: AppTheme.bodyStyle(fontSize: 13),
               decoration: const InputDecoration(
                 labelText: 'Deliverable Title',
                 hintText: 'e.g. Midterm 1: Sorting',
@@ -125,9 +124,9 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
             const SizedBox(height: 14),
 
             // Type Selector
-            const Text(
+            Text(
               'DELIVERABLE TYPE',
-              style: TextStyle(
+              style: AppTheme.monoStyle(
                 color: AppTheme.subtleText,
                 fontSize: 10,
                 fontWeight: FontWeight.w700,
@@ -156,7 +155,7 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                           Text(type.label),
                         ],
                       ),
-                      labelStyle: TextStyle(
+                      labelStyle: AppTheme.bodyStyle(
                         color: isSelected ? AppTheme.alabaster : AppTheme.mutedText,
                         fontSize: 12,
                         fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
@@ -175,9 +174,9 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
             const SizedBox(height: 14),
 
             // Due Date & Countdown Preview
-            const Text(
+            Text(
               'DEADLINE',
-              style: TextStyle(
+              style: AppTheme.monoStyle(
                 color: AppTheme.subtleText,
                 fontSize: 10,
                 fontWeight: FontWeight.w700,
@@ -205,19 +204,19 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                         children: [
                           Text(
                             DateFormatter.formatReadable(_selectedDate),
-                            style: const TextStyle(
+                            style: AppTheme.monoStyle(
                               color: AppTheme.alabaster,
-                              fontSize: 13,
+                              fontSize: 12,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           const SizedBox(height: 1),
                           Text(
                             countdown,
-                            style: const TextStyle(
+                            style: AppTheme.monoStyle(
                               color: AppTheme.emerald,
                               fontSize: 11,
-                              fontWeight: FontWeight.w500,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ],
@@ -230,7 +229,7 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
             ),
             const SizedBox(height: 20),
 
-            // Submit Button (0 shadow, clean flat style)
+            // Submit Button
             SizedBox(
               width: double.infinity,
               height: 44,

@@ -81,8 +81,7 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
             children: [
               Text(
                 _isBatchMode ? 'Batch Chapters' : 'Add Chapter',
-                style: const TextStyle(
-                  color: AppTheme.alabaster,
+                style: AppTheme.displayStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                 ),
@@ -91,7 +90,7 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
                 onTap: () => setState(() => _isBatchMode = !_isBatchMode),
                 child: Text(
                   _isBatchMode ? 'Single Mode' : 'Batch Add',
-                  style: const TextStyle(
+                  style: AppTheme.displayStyle(
                     color: AppTheme.emerald,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -106,7 +105,7 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
             TextFormField(
               controller: _titleController,
               autofocus: true,
-              style: const TextStyle(color: AppTheme.alabaster, fontSize: 13),
+              style: AppTheme.bodyStyle(fontSize: 13),
               decoration: const InputDecoration(
                 labelText: 'Chapter Title',
                 hintText: 'e.g. Memory Management',
@@ -116,7 +115,7 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
             TextFormField(
               controller: _numberController,
               keyboardType: TextInputType.number,
-              style: const TextStyle(color: AppTheme.alabaster, fontSize: 13),
+              style: AppTheme.monoStyle(fontSize: 13),
               decoration: const InputDecoration(
                 labelText: 'Chapter Number',
               ),
@@ -126,11 +125,11 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
               controller: _batchCountController,
               keyboardType: TextInputType.number,
               autofocus: true,
-              style: const TextStyle(color: AppTheme.alabaster, fontSize: 13),
+              style: AppTheme.monoStyle(fontSize: 13),
               decoration: InputDecoration(
                 labelText: 'Number of Chapters',
                 helperText: 'Appends CH.${widget.nextChapterNumber} to CH.${widget.nextChapterNumber + (int.tryParse(_batchCountController.text) ?? 3) - 1}',
-                helperStyle: const TextStyle(color: AppTheme.subtleText, fontSize: 11),
+                helperStyle: AppTheme.monoStyle(color: AppTheme.subtleText, fontSize: 10),
               ),
             ),
           ],

@@ -51,7 +51,7 @@ class CourseCard extends StatelessWidget {
                         ),
                         child: Text(
                           course.code!.toUpperCase(),
-                          style: const TextStyle(
+                          style: AppTheme.monoStyle(
                             color: AppTheme.mutedText,
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
@@ -82,16 +82,16 @@ class CourseCard extends StatelessWidget {
                             if (val == 'delete') onDelete!();
                           },
                           itemBuilder: (ctx) => [
-                            const PopupMenuItem(
+                            PopupMenuItem(
                               value: 'delete',
                               height: 36,
                               child: Row(
                                 children: [
-                                  Icon(Icons.delete_outline, size: 16, color: AppTheme.errorRed),
-                                  SizedBox(width: 8),
+                                  const Icon(Icons.delete_outline, size: 16, color: AppTheme.errorRed),
+                                  const SizedBox(width: 8),
                                   Text(
                                     'Delete',
-                                    style: TextStyle(color: AppTheme.errorRed, fontSize: 13),
+                                    style: AppTheme.bodyStyle(color: AppTheme.errorRed, fontSize: 13),
                                   ),
                                 ],
                               ),
@@ -103,15 +103,14 @@ class CourseCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
 
-                // Course Name (Warm Alabaster)
+                // Course Name (Space Grotesk typography)
                 Text(
                   course.name,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppTheme.alabaster,
+                  style: AppTheme.displayStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: -0.2,
                   ),
                 ),
@@ -125,17 +124,16 @@ class CourseCard extends StatelessWidget {
                       child: Text(
                         '${course.completedChapters} / ${course.totalChapters} chapters',
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: AppTheme.bodyStyle(
                           color: AppTheme.mutedText,
                           fontSize: 12,
-                          fontWeight: FontWeight.w400,
                         ),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Text(
                       '${percentage.toStringAsFixed(percentage.truncateToDouble() == percentage ? 0 : 1)}%',
-                      style: const TextStyle(
+                      style: AppTheme.monoStyle(
                         color: AppTheme.emerald,
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -145,7 +143,7 @@ class CourseCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
 
-                // Clean flat progress indicator (no glow)
+                // Clean flat progress indicator
                 ClipRRect(
                   borderRadius: BorderRadius.circular(2),
                   child: LinearProgressIndicator(
@@ -157,7 +155,7 @@ class CourseCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
 
-                // Immediate Next Deliverable (prevent all overflow)
+                // Immediate Next Deliverable
                 _buildNextTaskSection(nextTask),
               ],
             ),
@@ -177,18 +175,17 @@ class CourseCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           border: Border.all(color: AppTheme.borderSubtle),
         ),
-        child: const Row(
+        child: Row(
           children: [
-            Icon(Icons.check, size: 14, color: AppTheme.subtleText),
-            SizedBox(width: 6),
+            const Icon(Icons.check, size: 14, color: AppTheme.subtleText),
+            const SizedBox(width: 6),
             Expanded(
               child: Text(
                 'No pending deliverables',
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
+                style: AppTheme.bodyStyle(
                   color: AppTheme.subtleText,
                   fontSize: 11,
-                  fontWeight: FontWeight.w400,
                 ),
               ),
             ),
@@ -222,8 +219,7 @@ class CourseCard extends StatelessWidget {
               task.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: AppTheme.alabaster,
+              style: AppTheme.bodyStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
               ),
@@ -233,7 +229,7 @@ class CourseCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
-              color: isUrgent ? AppTheme.surface : AppTheme.surface,
+              color: AppTheme.surface,
               borderRadius: BorderRadius.circular(4),
               border: Border.all(
                 color: isUrgent ? AppTheme.emeraldBorder : AppTheme.borderSubtle,
@@ -241,10 +237,10 @@ class CourseCard extends StatelessWidget {
             ),
             child: Text(
               task.countdownLabel,
-              style: TextStyle(
+              style: AppTheme.monoStyle(
                 color: isUrgent ? AppTheme.emerald : AppTheme.mutedText,
                 fontSize: 10,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),

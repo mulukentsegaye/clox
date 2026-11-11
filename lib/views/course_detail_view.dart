@@ -89,10 +89,10 @@ class _CourseDetailViewState extends State<CourseDetailView>
         if (course == null) {
           return Scaffold(
             appBar: AppBar(),
-            body: const Center(
+            body: Center(
               child: Text(
                 'Course not found.',
-                style: TextStyle(color: AppTheme.mutedText),
+                style: AppTheme.bodyStyle(color: AppTheme.mutedText),
               ),
             ),
           );
@@ -105,7 +105,7 @@ class _CourseDetailViewState extends State<CourseDetailView>
             title: Text(
               course.name,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+              style: AppTheme.displayStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
             actions: [
               if (course.code != null && course.code!.trim().isNotEmpty)
@@ -121,7 +121,7 @@ class _CourseDetailViewState extends State<CourseDetailView>
                       ),
                       child: Text(
                         course.code!.toUpperCase(),
-                        style: const TextStyle(
+                        style: AppTheme.monoStyle(
                           color: AppTheme.mutedText,
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
@@ -135,7 +135,7 @@ class _CourseDetailViewState extends State<CourseDetailView>
           ),
           body: Column(
             children: [
-              // Flat Header Overview Strip (No overflow, cleanly bounded)
+              // Flat Header Overview Strip
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
@@ -155,17 +155,16 @@ class _CourseDetailViewState extends State<CourseDetailView>
                           child: Text(
                             '${course.completedChapters} of ${course.totalChapters} chapters completed',
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: AppTheme.bodyStyle(
                               color: AppTheme.mutedText,
                               fontSize: 12,
-                              fontWeight: FontWeight.w400,
                             ),
                           ),
                         ),
                         const SizedBox(width: 8),
                         Text(
                           '${percentage.toStringAsFixed(percentage.truncateToDouble() == percentage ? 0 : 1)}%',
-                          style: const TextStyle(
+                          style: AppTheme.monoStyle(
                             color: AppTheme.emerald,
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
@@ -187,7 +186,7 @@ class _CourseDetailViewState extends State<CourseDetailView>
                 ),
               ),
 
-              // Minimalist Tab Bar (Zero shadow, crisp tabs that never overflow)
+              // Minimalist Tab Bar
               Container(
                 height: 44,
                 decoration: const BoxDecoration(
@@ -217,7 +216,6 @@ class _CourseDetailViewState extends State<CourseDetailView>
               ),
             ],
           ),
-          // Clean circular FAB (no text overflow on small screens)
           floatingActionButton: FloatingActionButton(
             onPressed: () {
               if (_tabController.index == 0) {
@@ -246,19 +244,18 @@ class _CourseDetailViewState extends State<CourseDetailView>
             children: [
               const Icon(Icons.checklist_outlined, size: 40, color: AppTheme.subtleText),
               const SizedBox(height: 12),
-              const Text(
+              Text(
                 'No chapters added',
-                style: TextStyle(
-                  color: AppTheme.alabaster,
+                style: AppTheme.displayStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                 ),
               ),
               const SizedBox(height: 6),
-              const Text(
+              Text(
                 'Add chapters to calculate course progress.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: AppTheme.mutedText, fontSize: 12),
+                style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 12),
               ),
               const SizedBox(height: 16),
               OutlinedButton(
@@ -305,19 +302,18 @@ class _CourseDetailViewState extends State<CourseDetailView>
             children: [
               const Icon(Icons.calendar_today_outlined, size: 40, color: AppTheme.subtleText),
               const SizedBox(height: 12),
-              const Text(
+              Text(
                 'No deliverables scheduled',
-                style: TextStyle(
-                  color: AppTheme.alabaster,
+                style: AppTheme.displayStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                 ),
               ),
               const SizedBox(height: 6),
-              const Text(
+              Text(
                 'Track assignments, quizzes, and exams with countdowns.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: AppTheme.mutedText, fontSize: 12),
+                style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 12),
               ),
               const SizedBox(height: 16),
               OutlinedButton(

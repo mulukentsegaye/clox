@@ -63,18 +63,17 @@ class _AddCourseDialogState extends State<AddCourseDialog> {
             ),
             const SizedBox(height: 16),
 
-            const Text(
+            Text(
               'New Course',
-              style: TextStyle(
-                color: AppTheme.alabaster,
+              style: AppTheme.displayStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 4),
-            const Text(
+            Text(
               'Add a course and target chapters to monitor syllabus progress.',
-              style: TextStyle(color: AppTheme.mutedText, fontSize: 12),
+              style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 12),
             ),
             const SizedBox(height: 16),
 
@@ -82,7 +81,7 @@ class _AddCourseDialogState extends State<AddCourseDialog> {
             TextFormField(
               controller: _nameController,
               autofocus: true,
-              style: const TextStyle(color: AppTheme.alabaster, fontSize: 13),
+              style: AppTheme.bodyStyle(fontSize: 13),
               decoration: const InputDecoration(
                 labelText: 'Course Name',
                 hintText: 'e.g. Operating Systems',
@@ -104,7 +103,7 @@ class _AddCourseDialogState extends State<AddCourseDialog> {
                   child: TextFormField(
                     controller: _codeController,
                     textCapitalization: TextCapitalization.characters,
-                    style: const TextStyle(color: AppTheme.alabaster, fontSize: 13),
+                    style: AppTheme.monoStyle(fontSize: 13),
                     decoration: const InputDecoration(
                       labelText: 'Code',
                       hintText: 'CS 350',
@@ -117,7 +116,7 @@ class _AddCourseDialogState extends State<AddCourseDialog> {
                   child: TextFormField(
                     controller: _chaptersCountController,
                     keyboardType: TextInputType.number,
-                    style: const TextStyle(color: AppTheme.alabaster, fontSize: 13),
+                    style: AppTheme.monoStyle(fontSize: 13),
                     decoration: const InputDecoration(
                       labelText: 'Chapters',
                       hintText: '6',
@@ -128,7 +127,7 @@ class _AddCourseDialogState extends State<AddCourseDialog> {
             ),
             const SizedBox(height: 20),
 
-            // Submit Button (0 shadow, clean flat style)
+            // Submit Button
             SizedBox(
               width: double.infinity,
               height: 44,

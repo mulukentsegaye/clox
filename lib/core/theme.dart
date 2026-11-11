@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-/// App theme defining a unique, clean, flat architectural dark design system.
-/// Zero shadows, crisp hairline borders, matte surfaces, and clean non-glowing emerald accents.
+/// App theme defining a unique, flat architectural dark design system with
+/// distinctive typography pairing:
+/// - Space Grotesk: Modern geometric display font for headings and titles
+/// - DM Sans: Clean, highly-legible body font
+/// - JetBrains Mono: Precise monospace font for codes, stats, countdowns, and indices
 class AppTheme {
   // Primary typography & accents
   static const Color alabaster = Color(0xFFF5F5F3);   // Warm alabaster for crisp primary text
@@ -24,7 +28,54 @@ class AppTheme {
   static const Color errorSurface = Color(0xFF261616);
   static const Color warningOrange = Color(0xFFD97706);
 
+  /// Distinctive Monospace styling for course codes, dates, percentages, and chapter indices
+  static TextStyle monoStyle({
+    double fontSize = 12,
+    FontWeight fontWeight = FontWeight.w600,
+    Color color = alabaster,
+    double? letterSpacing,
+  }) {
+    return GoogleFonts.jetBrainsMono(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+      letterSpacing: letterSpacing,
+    );
+  }
+
+  /// Distinctive Display styling for prominent headlines
+  static TextStyle displayStyle({
+    double fontSize = 22,
+    FontWeight fontWeight = FontWeight.w700,
+    Color color = alabaster,
+    double? letterSpacing = -0.5,
+  }) {
+    return GoogleFonts.spaceGrotesk(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+      letterSpacing: letterSpacing,
+    );
+  }
+
+  /// Clean grotesque body font
+  static TextStyle bodyStyle({
+    double fontSize = 14,
+    FontWeight fontWeight = FontWeight.w400,
+    Color color = alabaster,
+    double? height,
+  }) {
+    return GoogleFonts.dmSans(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+      height: height,
+    );
+  }
+
   static ThemeData get darkTheme {
+    final baseTextTheme = GoogleFonts.dmSansTextTheme();
+
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
@@ -40,52 +91,51 @@ class AppTheme {
         onSurface: alabaster,
         shadow: Colors.transparent,
       ),
-      fontFamily: null,
-      textTheme: const TextTheme(
-        headlineLarge: TextStyle(
+      textTheme: baseTextTheme.copyWith(
+        headlineLarge: GoogleFonts.spaceGrotesk(
           color: alabaster,
           fontSize: 26,
           fontWeight: FontWeight.w700,
-          letterSpacing: -0.4,
+          letterSpacing: -0.6,
         ),
-        headlineMedium: TextStyle(
+        headlineMedium: GoogleFonts.spaceGrotesk(
           color: alabaster,
           fontSize: 20,
-          fontWeight: FontWeight.w600,
-          letterSpacing: -0.2,
+          fontWeight: FontWeight.w700,
+          letterSpacing: -0.4,
         ),
-        titleLarge: TextStyle(
+        titleLarge: GoogleFonts.spaceGrotesk(
           color: alabaster,
           fontSize: 17,
           fontWeight: FontWeight.w600,
-          letterSpacing: -0.1,
+          letterSpacing: -0.2,
         ),
-        titleMedium: TextStyle(
+        titleMedium: GoogleFonts.spaceGrotesk(
           color: alabaster,
           fontSize: 14,
-          fontWeight: FontWeight.w500,
+          fontWeight: FontWeight.w600,
         ),
-        bodyLarge: TextStyle(
+        bodyLarge: GoogleFonts.dmSans(
           color: alabaster,
           fontSize: 14,
           fontWeight: FontWeight.w400,
           height: 1.4,
         ),
-        bodyMedium: TextStyle(
+        bodyMedium: GoogleFonts.dmSans(
           color: mutedText,
           fontSize: 13,
           fontWeight: FontWeight.w400,
           height: 1.4,
         ),
-        labelLarge: TextStyle(
+        labelLarge: GoogleFonts.dmSans(
           color: alabaster,
           fontSize: 13,
           fontWeight: FontWeight.w600,
           letterSpacing: 0.1,
         ),
-        labelSmall: TextStyle(
+        labelSmall: GoogleFonts.jetBrainsMono(
           color: subtleText,
-          fontSize: 11,
+          fontSize: 10,
           fontWeight: FontWeight.w500,
           letterSpacing: 0.3,
         ),
@@ -100,31 +150,31 @@ class AppTheme {
           side: const BorderSide(color: border, width: 1),
         ),
       ),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: darkBg,
         elevation: 0,
         scrolledUnderElevation: 0,
         shadowColor: Colors.transparent,
         centerTitle: false,
-        titleTextStyle: TextStyle(
+        titleTextStyle: GoogleFonts.spaceGrotesk(
           color: alabaster,
           fontSize: 18,
           fontWeight: FontWeight.w700,
-          letterSpacing: -0.2,
+          letterSpacing: -0.3,
         ),
-        iconTheme: IconThemeData(color: alabaster),
+        iconTheme: const IconThemeData(color: alabaster),
       ),
-      tabBarTheme: const TabBarThemeData(
+      tabBarTheme: TabBarThemeData(
         labelColor: alabaster,
         unselectedLabelColor: mutedText,
         indicatorColor: emerald,
         indicatorSize: TabBarIndicatorSize.tab,
         dividerColor: border,
-        labelStyle: TextStyle(
+        labelStyle: GoogleFonts.spaceGrotesk(
           fontSize: 13,
           fontWeight: FontWeight.w600,
         ),
-        unselectedLabelStyle: TextStyle(
+        unselectedLabelStyle: GoogleFonts.spaceGrotesk(
           fontSize: 13,
           fontWeight: FontWeight.w500,
         ),
@@ -133,8 +183,8 @@ class AppTheme {
         filled: true,
         fillColor: surfaceElevated,
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        hintStyle: const TextStyle(color: subtleText, fontSize: 13),
-        labelStyle: const TextStyle(color: mutedText, fontSize: 13),
+        hintStyle: GoogleFonts.dmSans(color: subtleText, fontSize: 13),
+        labelStyle: GoogleFonts.dmSans(color: mutedText, fontSize: 13),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: border),
@@ -158,9 +208,10 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
-          textStyle: const TextStyle(
+          textStyle: GoogleFonts.spaceGrotesk(
             fontSize: 13,
             fontWeight: FontWeight.w600,
+            letterSpacing: 0.2,
           ),
         ),
       ),
@@ -174,7 +225,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
-          textStyle: const TextStyle(
+          textStyle: GoogleFonts.spaceGrotesk(
             fontSize: 13,
             fontWeight: FontWeight.w500,
           ),

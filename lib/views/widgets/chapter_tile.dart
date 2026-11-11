@@ -38,7 +38,7 @@ class ChapterTile extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: Row(
               children: [
-                // Minimalist Flat Checkbox (0 shadow)
+                // Minimalist Flat Checkbox
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 150),
                   width: 20,
@@ -61,7 +61,7 @@ class ChapterTile extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
 
-                // Index Tag (Architectural / Monospace CH.01)
+                // Index Tag (JetBrains Mono CH.01)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
@@ -71,7 +71,7 @@ class ChapterTile extends StatelessWidget {
                   ),
                   child: Text(
                     'CH.$chFormatted',
-                    style: const TextStyle(
+                    style: AppTheme.monoStyle(
                       color: AppTheme.subtleText,
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
@@ -81,23 +81,24 @@ class ChapterTile extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
 
-                // Title
+                // Title (DM Sans)
                 Expanded(
                   child: Text(
                     chapter.title,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 2,
-                    style: TextStyle(
+                    style: AppTheme.bodyStyle(
                       color: isDone ? AppTheme.mutedText : AppTheme.alabaster,
                       fontSize: 13,
                       fontWeight: isDone ? FontWeight.w400 : FontWeight.w500,
+                    ).copyWith(
                       decoration: isDone ? TextDecoration.lineThrough : null,
                       decorationColor: AppTheme.subtleText,
                     ),
                   ),
                 ),
 
-                // Delete Button (compact, no overflow)
+                // Delete Button
                 SizedBox(
                   width: 24,
                   height: 24,

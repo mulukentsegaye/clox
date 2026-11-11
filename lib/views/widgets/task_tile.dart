@@ -44,7 +44,7 @@ class TaskTile extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Minimalist Flat Checkbox (zero shadow, clean border)
+                // Minimalist Flat Checkbox
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
                   child: AnimatedContainer(
@@ -70,12 +70,12 @@ class TaskTile extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
 
-                // Deliverable Body (all text wrapped in Expanded/Flexible to prevent overflow)
+                // Deliverable Body
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Type & Due Date meta row
+                      // Type & Due Date meta row (JetBrains Mono)
                       Row(
                         children: [
                           Icon(
@@ -90,7 +90,7 @@ class TaskTile extends StatelessWidget {
                           const SizedBox(width: 5),
                           Text(
                             task.type.label.toUpperCase(),
-                            style: TextStyle(
+                            style: AppTheme.monoStyle(
                               color: isDone
                                   ? AppTheme.subtleText
                                   : isUrgent
@@ -106,10 +106,10 @@ class TaskTile extends StatelessWidget {
                             child: Text(
                               '• ${task.formattedDate}',
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: AppTheme.monoStyle(
                                 color: AppTheme.subtleText,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w400,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ),
@@ -117,26 +117,27 @@ class TaskTile extends StatelessWidget {
                       ),
                       const SizedBox(height: 5),
 
-                      // Deliverable Title
+                      // Deliverable Title (DM Sans)
                       Text(
                         task.title,
-                        style: TextStyle(
+                        style: AppTheme.bodyStyle(
                           color: isDone ? AppTheme.mutedText : AppTheme.alabaster,
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
+                        ).copyWith(
                           decoration: isDone ? TextDecoration.lineThrough : null,
                           decorationColor: AppTheme.subtleText,
                         ),
                       ),
                       const SizedBox(height: 8),
 
-                      // Countdown Badge (crisp, flat, no glow)
+                      // Countdown Badge (JetBrains Mono)
                       _buildCountdownBadge(isDone, isUrgent, isOverdue),
                     ],
                   ),
                 ),
 
-                // Delete Action (compact, no overflow)
+                // Delete Action
                 SizedBox(
                   width: 24,
                   height: 24,
@@ -191,10 +192,10 @@ class TaskTile extends StatelessWidget {
       ),
       child: Text(
         task.countdownLabel,
-        style: TextStyle(
+        style: AppTheme.monoStyle(
           color: textColor,
           fontSize: 10,
-          fontWeight: isUrgent && !isDone ? FontWeight.w700 : FontWeight.w500,
+          fontWeight: isUrgent && !isDone ? FontWeight.w700 : FontWeight.w600,
         ),
       ),
     );
