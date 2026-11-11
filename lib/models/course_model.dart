@@ -51,7 +51,6 @@ class CourseModel {
   List<TaskModel> get sortedTasks {
     final list = List<TaskModel>.from(tasks);
     list.sort((a, b) {
-      // Incomplete tasks first, then by date
       if (a.isCompleted != b.isCompleted) {
         return a.isCompleted ? 1 : -1;
       }
@@ -100,6 +99,8 @@ class CourseModel {
       'name': name,
       'code': code,
       'color_hex': colorHex,
+      'chapters': chapters.map((c) => c.toJson()).toList(),
+      'tasks': tasks.map((t) => t.toJson()).toList(),
     };
     if (includeId) {
       data['id'] = id;

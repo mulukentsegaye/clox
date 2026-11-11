@@ -2,11 +2,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:s_tracker/core/utils/date_formatter.dart';
 import 'package:s_tracker/models/course_model.dart';
 import 'package:s_tracker/models/chapter_model.dart';
-import 'package:s_tracker/services/supabase_service.dart';
+import 'package:s_tracker/services/local_tracker_service.dart';
 import 'package:s_tracker/state/tracker_controller.dart';
 import 'package:s_tracker/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   test('Course progress calculation formula is accurate', () {
     final course = CourseModel(
       id: 'c1',
@@ -39,8 +44,8 @@ void main() {
     expect(DateFormatter.getCountdownLabel(tomorrow, isCompleted: true), 'DONE');
   });
 
-  testWidgets('Renders S-Tracker Dashboard with enrolled courses', (WidgetTester tester) async {
-    final repository = SupabaseTrackerService();
+  testWidgets('Renders S-Tracker Dashboard with local storage', (WidgetTester tester) async {
+    final repository = LocalTrackerService();
     final controller = TrackerController(repository: repository);
 
     await tester.pumpWidget(STrackerApp(controller: controller));

@@ -1,18 +1,14 @@
 import 'package:flutter/material.dart';
-import 'core/supabase_config.dart';
 import 'core/theme.dart';
-import 'services/supabase_service.dart';
+import 'services/local_tracker_service.dart';
 import 'state/tracker_controller.dart';
 import 'views/dashboard_view.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Safely initialize Supabase if credentials are provided
-  await SupabaseConfig.initialize();
-
-  // Initialize service repository & state controller
-  final repository = SupabaseTrackerService();
+  // 100% offline local tracker repository & state controller
+  final repository = LocalTrackerService();
   final controller = TrackerController(repository: repository);
 
   runApp(STrackerApp(controller: controller));

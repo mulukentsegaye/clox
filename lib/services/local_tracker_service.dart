@@ -1,34 +1,61 @@
+import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
-import '../core/supabase_config.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/chapter_model.dart';
 import '../models/course_model.dart';
 import '../models/task_model.dart';
 import 'tracker_repository.dart';
 
-class SupabaseTrackerService implements TrackerRepository {
-  // In-memory fallback cache when Supabase is not configured or in offline demo mode
-  final List<CourseModel> _localCourses = [];
+class LocalTrackerService implements TrackerRepository {
+  static const String _storageKey = 's_tracker_local_courses_v1';
+  final List<CourseModel> _courses = [];
+  bool _initialized = false;
 
-  SupabaseTrackerService() {
-    _initLocalSeedData();
+  LocalTrackerService();
+
+  Future<void> _ensureInitialized() async {
+    if (_initialized) return;
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final rawJson = prefs.getString(_storageKey);
+
+      if (rawJson != null && rawJson.isNotEmpty) {
+        final List<dynamic> decoded = jsonDecode(rawJson);
+        _courses.clear();
+        for (final item in decoded) {
+          _courses.add(CourseModel.fromJson(item as Map<String, dynamic>));
+        }
+      } else {
+        _initSeedData();
+        await _persist();
+      }
+    } catch (e) {
+      debugPrint('⚠️ LocalTrackerService: error loading stored courses: $e');
+      if (_courses.isEmpty) {
+        _initSeedData();
+      }
+    } finally {
+      _initialized = true;
+    }
   }
 
-  void _initLocalSeedData() {
+  void _initSeedData() {
     final now = DateTime.now();
 
-    final c1Id = 'course-cs301';
-    final c2Id = 'course-math220';
-    final c3Id = 'course-ai410';
+    const c1Id = 'module-cs301';
+    const c2Id = 'module-math220';
+    const c3Id = 'module-ai410';
 
-    _localCourses.addAll([
+    _courses.addAll([
       CourseModel(
         id: c1Id,
         name: 'Data Structures & Algorithms',
         code: 'CS 301',
-        colorHex: '#059669',
+        colorHex: '#00E599',
         createdAt: now.subtract(const Duration(days: 30)),
-        chapters: [
+        chapters: const [
           ChapterModel(id: 'ch1', courseId: c1Id, title: 'Complexity & Big-O Notation', chapterNumber: 1, isCompleted: true),
           ChapterModel(id: 'ch2', courseId: c1Id, title: 'Arrays, Stacks, and Queues', chapterNumber: 2, isCompleted: true),
           ChapterModel(id: 'ch3', courseId: c1Id, title: 'Trees & Binary Search Trees', chapterNumber: 3, isCompleted: true),
@@ -69,7 +96,7 @@ class SupabaseTrackerService implements TrackerRepository {
         code: 'MATH 220',
         colorHex: '#10B981',
         createdAt: now.subtract(const Duration(days: 25)),
-        chapters: [
+        chapters: const [
           ChapterModel(id: 'ch7', courseId: c2Id, title: 'Vector Spaces & Subspaces', chapterNumber: 1, isCompleted: true),
           ChapterModel(id: 'ch8', courseId: c2Id, title: 'Matrix Factorization & SVD', chapterNumber: 2, isCompleted: true),
           ChapterModel(id: 'ch9', courseId: c2Id, title: 'Conditional Probability & Bayes', chapterNumber: 3, isCompleted: false),
@@ -98,9 +125,9 @@ class SupabaseTrackerService implements TrackerRepository {
         id: c3Id,
         name: 'Applied Machine Learning',
         code: 'AI 410',
-        colorHex: '#047857',
+        colorHex: '#059669',
         createdAt: now.subtract(const Duration(days: 15)),
-        chapters: [
+        chapters: const [
           ChapterModel(id: 'ch11', courseId: c3Id, title: 'Linear & Logistic Regression', chapterNumber: 1, isCompleted: true),
           ChapterModel(id: 'ch12', courseId: c3Id, title: 'Neural Networks & Backprop', chapterNumber: 2, isCompleted: false),
           ChapterModel(id: 'ch13', courseId: c3Id, title: 'Convolutional Networks for Vision', chapterNumber: 3, isCompleted: false),
@@ -128,34 +155,25 @@ class SupabaseTrackerService implements TrackerRepository {
     ]);
   }
 
+  Future<void> _persist() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final jsonString = jsonEncode(_courses.map((c) => c.toJson()).toList());
+      await prefs.setString(_storageKey, jsonString);
+    } catch (e) {
+      debugPrint('⚠️ LocalTrackerService: error persisting data: $e');
+    }
+  }
+
   String _generateId() {
     final rand = Random();
-    return 'local-${DateTime.now().millisecondsSinceEpoch}-${rand.nextInt(99999)}';
+    return 'mod-${DateTime.now().millisecondsSinceEpoch}-${rand.nextInt(99999)}';
   }
 
   @override
   Future<List<CourseModel>> getCoursesWithDetails() async {
-    final client = SupabaseConfig.client;
-
-    if (client != null) {
-      try {
-        final response = await client
-            .from('courses')
-            .select('*, chapters(*), tasks(*)')
-            .order('created_at', ascending: true);
-
-        final list = (response as List)
-            .map((item) => CourseModel.fromJson(item as Map<String, dynamic>))
-            .toList();
-
-        return list;
-      } catch (e) {
-        debugPrint('⚠️ Supabase getCoursesWithDetails failed: $e. Falling back to local data.');
-      }
-    }
-
-    // Fallback local memory
-    return List.unmodifiable(_localCourses);
+    await _ensureInitialized();
+    return List.unmodifiable(_courses);
   }
 
   @override
@@ -165,55 +183,8 @@ class SupabaseTrackerService implements TrackerRepository {
     String? colorHex,
     int initialChapters = 0,
   }) async {
-    final client = SupabaseConfig.client;
+    await _ensureInitialized();
 
-    if (client != null) {
-      try {
-        final courseData = {
-          'name': name,
-          'code': code,
-          'color_hex': colorHex ?? '#059669',
-        };
-
-        final response = await client
-            .from('courses')
-            .insert(courseData)
-            .select()
-            .single();
-
-        final courseId = response['id'] as String;
-        List<ChapterModel> createdChapters = [];
-
-        if (initialChapters > 0) {
-          final chaptersData = List.generate(initialChapters, (index) {
-            return {
-              'course_id': courseId,
-              'title': 'Chapter ${index + 1}',
-              'chapter_number': index + 1,
-              'is_completed': false,
-            };
-          });
-
-          final chResponse = await client
-              .from('chapters')
-              .insert(chaptersData)
-              .select();
-
-          createdChapters = (chResponse as List)
-              .map((item) => ChapterModel.fromJson(item as Map<String, dynamic>))
-              .toList();
-        }
-
-        return CourseModel.fromJson(response).copyWith(
-          chapters: createdChapters,
-          tasks: [],
-        );
-      } catch (e) {
-        debugPrint('⚠️ Supabase createCourse failed: $e. Using local store.');
-      }
-    }
-
-    // Local fallback
     final newId = _generateId();
     final chapters = List.generate(
       initialChapters,
@@ -231,29 +202,22 @@ class SupabaseTrackerService implements TrackerRepository {
       id: newId,
       name: name,
       code: code,
-      colorHex: colorHex ?? '#059669',
+      colorHex: colorHex ?? '#00E599',
       createdAt: DateTime.now(),
       chapters: chapters,
       tasks: [],
     );
 
-    _localCourses.add(newCourse);
+    _courses.insert(0, newCourse);
+    await _persist();
     return newCourse;
   }
 
   @override
   Future<void> deleteCourse(String courseId) async {
-    final client = SupabaseConfig.client;
-    if (client != null) {
-      try {
-        await client.from('courses').delete().eq('id', courseId);
-        return;
-      } catch (e) {
-        debugPrint('⚠️ Supabase deleteCourse failed: $e. Falling back to local.');
-      }
-    }
-
-    _localCourses.removeWhere((c) => c.id == courseId);
+    await _ensureInitialized();
+    _courses.removeWhere((c) => c.id == courseId);
+    await _persist();
   }
 
   @override
@@ -262,26 +226,7 @@ class SupabaseTrackerService implements TrackerRepository {
     required String title,
     required int chapterNumber,
   }) async {
-    final client = SupabaseConfig.client;
-
-    if (client != null) {
-      try {
-        final res = await client
-            .from('chapters')
-            .insert({
-              'course_id': courseId,
-              'title': title,
-              'chapter_number': chapterNumber,
-              'is_completed': false,
-            })
-            .select()
-            .single();
-
-        return ChapterModel.fromJson(res);
-      } catch (e) {
-        debugPrint('⚠️ Supabase addChapter failed: $e. Falling back to local.');
-      }
-    }
+    await _ensureInitialized();
 
     final newChapter = ChapterModel(
       id: _generateId(),
@@ -292,10 +237,11 @@ class SupabaseTrackerService implements TrackerRepository {
       createdAt: DateTime.now(),
     );
 
-    final courseIndex = _localCourses.indexWhere((c) => c.id == courseId);
-    if (courseIndex != -1) {
-      final updatedChapters = List<ChapterModel>.from(_localCourses[courseIndex].chapters)..add(newChapter);
-      _localCourses[courseIndex] = _localCourses[courseIndex].copyWith(chapters: updatedChapters);
+    final index = _courses.indexWhere((c) => c.id == courseId);
+    if (index != -1) {
+      final updated = List<ChapterModel>.from(_courses[index].chapters)..add(newChapter);
+      _courses[index] = _courses[index].copyWith(chapters: updated);
+      await _persist();
     }
 
     return newChapter;
@@ -307,26 +253,7 @@ class SupabaseTrackerService implements TrackerRepository {
     required int count,
     int startingNumber = 1,
   }) async {
-    final client = SupabaseConfig.client;
-
-    if (client != null) {
-      try {
-        final payload = List.generate(count, (i) {
-          final num = startingNumber + i;
-          return {
-            'course_id': courseId,
-            'title': 'Chapter $num',
-            'chapter_number': num,
-            'is_completed': false,
-          };
-        });
-
-        final res = await client.from('chapters').insert(payload).select();
-        return (res as List).map((json) => ChapterModel.fromJson(json)).toList();
-      } catch (e) {
-        debugPrint('⚠️ Supabase addChaptersBatch failed: $e. Falling back to local.');
-      }
-    }
+    await _ensureInitialized();
 
     final newChapters = List.generate(count, (i) {
       final num = startingNumber + i;
@@ -340,10 +267,11 @@ class SupabaseTrackerService implements TrackerRepository {
       );
     });
 
-    final courseIndex = _localCourses.indexWhere((c) => c.id == courseId);
-    if (courseIndex != -1) {
-      final updated = List<ChapterModel>.from(_localCourses[courseIndex].chapters)..addAll(newChapters);
-      _localCourses[courseIndex] = _localCourses[courseIndex].copyWith(chapters: updated);
+    final index = _courses.indexWhere((c) => c.id == courseId);
+    if (index != -1) {
+      final updated = List<ChapterModel>.from(_courses[index].chapters)..addAll(newChapters);
+      _courses[index] = _courses[index].copyWith(chapters: updated);
+      await _persist();
     }
 
     return newChapters;
@@ -354,27 +282,16 @@ class SupabaseTrackerService implements TrackerRepository {
     required String chapterId,
     required bool isCompleted,
   }) async {
-    final client = SupabaseConfig.client;
+    await _ensureInitialized();
 
-    if (client != null) {
-      try {
-        await client
-            .from('chapters')
-            .update({'is_completed': isCompleted})
-            .eq('id', chapterId);
-        return;
-      } catch (e) {
-        debugPrint('⚠️ Supabase toggleChapterCompletion failed: $e. Falling back to local.');
-      }
-    }
-
-    for (int i = 0; i < _localCourses.length; i++) {
-      final course = _localCourses[i];
+    for (int i = 0; i < _courses.length; i++) {
+      final course = _courses[i];
       final chIndex = course.chapters.indexWhere((ch) => ch.id == chapterId);
       if (chIndex != -1) {
         final updatedChapters = List<ChapterModel>.from(course.chapters);
         updatedChapters[chIndex] = updatedChapters[chIndex].copyWith(isCompleted: isCompleted);
-        _localCourses[i] = course.copyWith(chapters: updatedChapters);
+        _courses[i] = course.copyWith(chapters: updatedChapters);
+        await _persist();
         break;
       }
     }
@@ -382,21 +299,14 @@ class SupabaseTrackerService implements TrackerRepository {
 
   @override
   Future<void> deleteChapter(String chapterId) async {
-    final client = SupabaseConfig.client;
-    if (client != null) {
-      try {
-        await client.from('chapters').delete().eq('id', chapterId);
-        return;
-      } catch (e) {
-        debugPrint('⚠️ Supabase deleteChapter failed: $e. Falling back to local.');
-      }
-    }
+    await _ensureInitialized();
 
-    for (int i = 0; i < _localCourses.length; i++) {
-      final course = _localCourses[i];
+    for (int i = 0; i < _courses.length; i++) {
+      final course = _courses[i];
       if (course.chapters.any((ch) => ch.id == chapterId)) {
         final updated = course.chapters.where((ch) => ch.id != chapterId).toList();
-        _localCourses[i] = course.copyWith(chapters: updated);
+        _courses[i] = course.copyWith(chapters: updated);
+        await _persist();
         break;
       }
     }
@@ -409,27 +319,7 @@ class SupabaseTrackerService implements TrackerRepository {
     required DeliverableType type,
     required DateTime dueDate,
   }) async {
-    final client = SupabaseConfig.client;
-
-    if (client != null) {
-      try {
-        final res = await client
-            .from('tasks')
-            .insert({
-              'course_id': courseId,
-              'title': title,
-              'type': type.dbValue,
-              'due_date': dueDate.toUtc().toIso8601String(),
-              'is_completed': false,
-            })
-            .select()
-            .single();
-
-        return TaskModel.fromJson(res);
-      } catch (e) {
-        debugPrint('⚠️ Supabase addTask failed: $e. Falling back to local.');
-      }
-    }
+    await _ensureInitialized();
 
     final newTask = TaskModel(
       id: _generateId(),
@@ -441,10 +331,11 @@ class SupabaseTrackerService implements TrackerRepository {
       createdAt: DateTime.now(),
     );
 
-    final courseIndex = _localCourses.indexWhere((c) => c.id == courseId);
-    if (courseIndex != -1) {
-      final updatedTasks = List<TaskModel>.from(_localCourses[courseIndex].tasks)..add(newTask);
-      _localCourses[courseIndex] = _localCourses[courseIndex].copyWith(tasks: updatedTasks);
+    final index = _courses.indexWhere((c) => c.id == courseId);
+    if (index != -1) {
+      final updated = List<TaskModel>.from(_courses[index].tasks)..add(newTask);
+      _courses[index] = _courses[index].copyWith(tasks: updated);
+      await _persist();
     }
 
     return newTask;
@@ -455,27 +346,16 @@ class SupabaseTrackerService implements TrackerRepository {
     required String taskId,
     required bool isCompleted,
   }) async {
-    final client = SupabaseConfig.client;
+    await _ensureInitialized();
 
-    if (client != null) {
-      try {
-        await client
-            .from('tasks')
-            .update({'is_completed': isCompleted})
-            .eq('id', taskId);
-        return;
-      } catch (e) {
-        debugPrint('⚠️ Supabase toggleTaskCompletion failed: $e. Falling back to local.');
-      }
-    }
-
-    for (int i = 0; i < _localCourses.length; i++) {
-      final course = _localCourses[i];
+    for (int i = 0; i < _courses.length; i++) {
+      final course = _courses[i];
       final tIndex = course.tasks.indexWhere((t) => t.id == taskId);
       if (tIndex != -1) {
         final updatedTasks = List<TaskModel>.from(course.tasks);
         updatedTasks[tIndex] = updatedTasks[tIndex].copyWith(isCompleted: isCompleted);
-        _localCourses[i] = course.copyWith(tasks: updatedTasks);
+        _courses[i] = course.copyWith(tasks: updatedTasks);
+        await _persist();
         break;
       }
     }
@@ -483,21 +363,14 @@ class SupabaseTrackerService implements TrackerRepository {
 
   @override
   Future<void> deleteTask(String taskId) async {
-    final client = SupabaseConfig.client;
-    if (client != null) {
-      try {
-        await client.from('tasks').delete().eq('id', taskId);
-        return;
-      } catch (e) {
-        debugPrint('⚠️ Supabase deleteTask failed: $e. Falling back to local.');
-      }
-    }
+    await _ensureInitialized();
 
-    for (int i = 0; i < _localCourses.length; i++) {
-      final course = _localCourses[i];
+    for (int i = 0; i < _courses.length; i++) {
+      final course = _courses[i];
       if (course.tasks.any((t) => t.id == taskId)) {
         final updated = course.tasks.where((t) => t.id != taskId).toList();
-        _localCourses[i] = course.copyWith(tasks: updated);
+        _courses[i] = course.copyWith(tasks: updated);
+        await _persist();
         break;
       }
     }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../core/supabase_config.dart';
 import '../../core/theme.dart';
 import '../../models/course_model.dart';
 import '../../state/tracker_controller.dart';
@@ -73,7 +72,7 @@ class _DashboardViewState extends State<DashboardView> {
     );
   }
 
-  void _showConfigInfo() {
+  void _showStorageInfo() {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -94,22 +93,20 @@ class _DashboardViewState extends State<DashboardView> {
             Row(
               children: [
                 const Icon(
-                  Icons.terminal,
+                  Icons.save_outlined,
                   color: AppTheme.emerald,
                   size: 20,
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  SupabaseConfig.isConfigured ? '// BACKEND_STATUS: CLOUD_SYNC' : '// BACKEND_STATUS: LOCAL_BUFFER',
+                  '// STORAGE: 100%_LOCAL_DEVICE',
                   style: AppTheme.monoStyle(fontSize: 13, fontWeight: FontWeight.w800),
                 ),
               ],
             ),
             const SizedBox(height: 12),
             Text(
-              SupabaseConfig.isConfigured
-                  ? 'Real-time telemetry bound to endpoint:\n${SupabaseConfig.supabaseUrl}'
-                  : 'Currently operating in standalone local mode. Live Supabase database synchronization ready via "lib/core/supabase_config.dart".',
+              'All academic courses, study chapter checklists, and deadline count-downs are saved directly to your device storage. 100% offline, private, and local with zero cloud dependencies.',
               style: AppTheme.monoStyle(color: AppTheme.mutedText, fontSize: 11, height: 1.5),
             ),
             const SizedBox(height: 18),
@@ -192,9 +189,9 @@ class _DashboardViewState extends State<DashboardView> {
                                   ),
                                 ],
                               ),
-                              // Tech Connection Status Pill
+                              // Offline Local Storage Pill
                               PressableScale(
-                                onTap: _showConfigInfo,
+                                onTap: _showStorageInfo,
                                 pressedScale: 0.94,
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -207,9 +204,9 @@ class _DashboardViewState extends State<DashboardView> {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Text(
-                                        SupabaseConfig.isConfigured ? '[DB: SYNC]' : '[LOCAL: RUN]',
+                                        '[LOCAL: SECURE]',
                                         style: AppTheme.monoStyle(
-                                          color: SupabaseConfig.isConfigured ? AppTheme.emerald : AppTheme.warningOrange,
+                                          color: AppTheme.emerald,
                                           fontSize: 10,
                                           fontWeight: FontWeight.w700,
                                         ),
