@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 /// App theme defining a unique, flat architectural dark design system with
-/// distinctive typography pairing:
-/// - Space Grotesk: Modern geometric display font for headings and titles
-/// - DM Sans: Clean, highly-legible body font
-/// - JetBrains Mono: Precise monospace font for codes, stats, countdowns, and indices
+/// tactile touch interaction (no expanding ripples, zero shadows, clean lines).
 class AppTheme {
   // Primary typography & accents
   static const Color alabaster = Color(0xFFF5F5F3);   // Warm alabaster for crisp primary text
@@ -82,6 +79,9 @@ class AppTheme {
       scaffoldBackgroundColor: darkBg,
       primaryColor: emerald,
       shadowColor: Colors.transparent, // Zero shadows across the whole app
+      splashFactory: NoSplash.splashFactory, // Replaces expanding water ripple with instant response
+      splashColor: Colors.transparent,
+      highlightColor: const Color(0x14FFFFFF), // Subtle instantaneous uniform press highlight
       colorScheme: const ColorScheme.dark(
         primary: emerald,
         secondary: emeraldDark,
@@ -204,6 +204,7 @@ class AppTheme {
           foregroundColor: alabaster,
           elevation: 0,
           shadowColor: Colors.transparent,
+          splashFactory: NoSplash.splashFactory,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
@@ -220,6 +221,7 @@ class AppTheme {
           foregroundColor: alabaster,
           elevation: 0,
           shadowColor: Colors.transparent,
+          splashFactory: NoSplash.splashFactory,
           side: const BorderSide(color: border),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           shape: RoundedRectangleBorder(
@@ -231,6 +233,18 @@ class AppTheme {
           ),
         ),
       ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          splashFactory: NoSplash.splashFactory,
+          foregroundColor: alabaster,
+        ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          splashFactory: NoSplash.splashFactory,
+          highlightColor: const Color(0x14FFFFFF),
+        ),
+      ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: emerald,
         foregroundColor: alabaster,
@@ -239,6 +253,7 @@ class AppTheme {
         hoverElevation: 0,
         highlightElevation: 0,
         disabledElevation: 0,
+        splashColor: Colors.transparent,
         shape: CircleBorder(),
       ),
       bottomSheetTheme: const BottomSheetThemeData(

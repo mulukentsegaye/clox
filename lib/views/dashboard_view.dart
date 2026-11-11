@@ -6,6 +6,7 @@ import '../../state/tracker_controller.dart';
 import 'course_detail_view.dart';
 import 'widgets/add_course_dialog.dart';
 import 'widgets/course_card.dart';
+import 'widgets/pressable_scale.dart';
 
 class DashboardView extends StatefulWidget {
   final TrackerController controller;
@@ -180,10 +181,10 @@ class _DashboardViewState extends State<DashboardView> {
                                   ),
                                 ],
                               ),
-                              // Backend Status Pill (flat, zero shadow, neat)
-                              InkWell(
+                              // Backend Status Pill (tactile, zero ripple)
+                              PressableScale(
                                 onTap: _showConfigInfo,
-                                borderRadius: BorderRadius.circular(6),
+                                pressedScale: 0.94,
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                   decoration: BoxDecoration(
@@ -221,7 +222,7 @@ class _DashboardViewState extends State<DashboardView> {
                           ),
                           const SizedBox(height: 18),
 
-                          // Clean Flat Metric Strip (No overflow guaranteed)
+                          // Clean Flat Metric Strip
                           Container(
                             decoration: BoxDecoration(
                               color: AppTheme.surface,
@@ -271,8 +272,9 @@ class _DashboardViewState extends State<DashboardView> {
                                   letterSpacing: 0.6,
                                 ),
                               ),
-                              GestureDetector(
+                              PressableScale(
                                 onTap: _showAddCourseDialog,
+                                pressedScale: 0.94,
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
                                   child: Text(
@@ -366,10 +368,13 @@ class _DashboardViewState extends State<DashboardView> {
               ),
             ),
           ),
-          floatingActionButton: FloatingActionButton(
-            onPressed: _showAddCourseDialog,
-            tooltip: 'Add Course',
-            child: const Icon(Icons.add, size: 22),
+          floatingActionButton: PressableScale(
+            pressedScale: 0.90,
+            child: FloatingActionButton(
+              onPressed: _showAddCourseDialog,
+              tooltip: 'Add Course',
+              child: const Icon(Icons.add, size: 22),
+            ),
           ),
         );
       },

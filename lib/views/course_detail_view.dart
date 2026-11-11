@@ -5,6 +5,7 @@ import '../../state/tracker_controller.dart';
 import 'widgets/add_chapter_dialog.dart';
 import 'widgets/add_task_dialog.dart';
 import 'widgets/chapter_tile.dart';
+import 'widgets/pressable_scale.dart';
 import 'widgets/task_tile.dart';
 
 class CourseDetailView extends StatefulWidget {
@@ -216,16 +217,19 @@ class _CourseDetailViewState extends State<CourseDetailView>
               ),
             ],
           ),
-          floatingActionButton: FloatingActionButton(
-            onPressed: () {
-              if (_tabController.index == 0) {
-                _showAddChapterDialog(course);
-              } else {
-                _showAddTaskDialog(course);
-              }
-            },
-            tooltip: _tabController.index == 0 ? 'Add Chapter' : 'Add Deliverable',
-            child: const Icon(Icons.add, size: 22),
+          floatingActionButton: PressableScale(
+            pressedScale: 0.90,
+            child: FloatingActionButton(
+              onPressed: () {
+                if (_tabController.index == 0) {
+                  _showAddChapterDialog(course);
+                } else {
+                  _showAddTaskDialog(course);
+                }
+              },
+              tooltip: _tabController.index == 0 ? 'Add Chapter' : 'Add Deliverable',
+              child: const Icon(Icons.add, size: 22),
+            ),
           ),
         );
       },
