@@ -35,7 +35,7 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
             shadowColor: Colors.transparent,
             colorScheme: const ColorScheme.dark(
               primary: AppTheme.emerald,
-              onPrimary: AppTheme.alabaster,
+              onPrimary: AppTheme.darkBg,
               surface: AppTheme.surface,
               onSurface: AppTheme.alabaster,
             ),
@@ -82,25 +82,23 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
             Center(
               child: Container(
                 width: 32,
-                height: 3,
-                decoration: BoxDecoration(
-                  color: AppTheme.border,
-                  borderRadius: BorderRadius.circular(2),
-                ),
+                height: 2,
+                color: AppTheme.border,
               ),
             ),
             const SizedBox(height: 16),
 
             Text(
-              'New Deliverable',
-              style: AppTheme.displayStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
+              '// SCHEDULE_DELIVERABLE',
+              style: AppTheme.monoStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w800,
+                color: AppTheme.emerald,
               ),
             ),
             const SizedBox(height: 4),
             Text(
-              'Add assignments, quizzes, or exams with deadline tracking.',
+              'Bind deadline telemetry to active academic syllabus module.',
               style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 12),
             ),
             const SizedBox(height: 16),
@@ -109,14 +107,14 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
             TextFormField(
               controller: _titleController,
               autofocus: true,
-              style: AppTheme.bodyStyle(fontSize: 13),
+              style: AppTheme.monoStyle(fontSize: 12),
               decoration: const InputDecoration(
-                labelText: 'Deliverable Title',
+                labelText: 'TARGET_TITLE',
                 hintText: 'e.g. Midterm 1: Sorting',
               ),
               validator: (val) {
                 if (val == null || val.trim().isEmpty) {
-                  return 'Title is required';
+                  return 'TARGET_TITLE required';
                 }
                 return null;
               },
@@ -125,7 +123,7 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
 
             // Type Selector
             Text(
-              'DELIVERABLE TYPE',
+              '// TARGET_TYPE',
               style: AppTheme.monoStyle(
                 color: AppTheme.subtleText,
                 fontSize: 10,
@@ -143,22 +141,11 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
                       selected: isSelected,
-                      label: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            type.icon,
-                            size: 13,
-                            color: isSelected ? AppTheme.alabaster : AppTheme.mutedText,
-                          ),
-                          const SizedBox(width: 5),
-                          Text(type.label),
-                        ],
-                      ),
-                      labelStyle: AppTheme.bodyStyle(
-                        color: isSelected ? AppTheme.alabaster : AppTheme.mutedText,
-                        fontSize: 12,
-                        fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                      label: Text('[ ${type.label.toUpperCase()} ]'),
+                      labelStyle: AppTheme.monoStyle(
+                        color: isSelected ? AppTheme.darkBg : AppTheme.mutedText,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
                       ),
                       selectedColor: AppTheme.emerald,
                       backgroundColor: AppTheme.surfaceElevated,
@@ -175,7 +162,7 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
 
             // Due Date & Countdown Preview
             Text(
-              'DEADLINE',
+              '// DEADLINE_TELEMETRY',
               style: AppTheme.monoStyle(
                 color: AppTheme.subtleText,
                 fontSize: 10,
@@ -186,17 +173,17 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
             const SizedBox(height: 8),
             InkWell(
               onTap: _pickDate,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(6),
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 decoration: BoxDecoration(
                   color: AppTheme.surfaceElevated,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(6),
                   border: Border.all(color: AppTheme.border),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.calendar_today_outlined, size: 16, color: AppTheme.emerald),
+                    const Icon(Icons.radar, size: 16, color: AppTheme.emerald),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(
@@ -207,16 +194,16 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                             style: AppTheme.monoStyle(
                               color: AppTheme.alabaster,
                               fontSize: 12,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
-                          const SizedBox(height: 1),
+                          const SizedBox(height: 2),
                           Text(
                             countdown,
                             style: AppTheme.monoStyle(
                               color: AppTheme.emerald,
                               fontSize: 11,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ],
@@ -232,10 +219,10 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
             // Submit Button
             SizedBox(
               width: double.infinity,
-              height: 44,
+              height: 42,
               child: ElevatedButton(
                 onPressed: _submit,
-                child: const Text('Add Deliverable'),
+                child: Text('[ SCHEDULE TARGET ]', style: AppTheme.monoStyle(fontSize: 12, fontWeight: FontWeight.w800)),
               ),
             ),
           ],

@@ -54,25 +54,23 @@ class _AddCourseDialogState extends State<AddCourseDialog> {
             Center(
               child: Container(
                 width: 32,
-                height: 3,
-                decoration: BoxDecoration(
-                  color: AppTheme.border,
-                  borderRadius: BorderRadius.circular(2),
-                ),
+                height: 2,
+                color: AppTheme.border,
               ),
             ),
             const SizedBox(height: 16),
 
             Text(
-              'New Course',
-              style: AppTheme.displayStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
+              '// INITIALIZE_MODULE',
+              style: AppTheme.monoStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+                color: AppTheme.emerald,
               ),
             ),
             const SizedBox(height: 4),
             Text(
-              'Add a course and target chapters to monitor syllabus progress.',
+              'Configure academic subject telemetry and syllabus targets.',
               style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 12),
             ),
             const SizedBox(height: 16),
@@ -81,14 +79,14 @@ class _AddCourseDialogState extends State<AddCourseDialog> {
             TextFormField(
               controller: _nameController,
               autofocus: true,
-              style: AppTheme.bodyStyle(fontSize: 13),
+              style: AppTheme.monoStyle(fontSize: 12),
               decoration: const InputDecoration(
-                labelText: 'Course Name',
+                labelText: 'MODULE_NAME',
                 hintText: 'e.g. Operating Systems',
               ),
               validator: (val) {
                 if (val == null || val.trim().isEmpty) {
-                  return 'Course name is required';
+                  return 'MODULE_NAME required';
                 }
                 return null;
               },
@@ -103,9 +101,9 @@ class _AddCourseDialogState extends State<AddCourseDialog> {
                   child: TextFormField(
                     controller: _codeController,
                     textCapitalization: TextCapitalization.characters,
-                    style: AppTheme.monoStyle(fontSize: 13),
+                    style: AppTheme.monoStyle(fontSize: 12),
                     decoration: const InputDecoration(
-                      labelText: 'Code',
+                      labelText: 'MODULE_CODE',
                       hintText: 'CS 350',
                     ),
                   ),
@@ -116,9 +114,9 @@ class _AddCourseDialogState extends State<AddCourseDialog> {
                   child: TextFormField(
                     controller: _chaptersCountController,
                     keyboardType: TextInputType.number,
-                    style: AppTheme.monoStyle(fontSize: 13),
+                    style: AppTheme.monoStyle(fontSize: 12),
                     decoration: const InputDecoration(
-                      labelText: 'Chapters',
+                      labelText: 'TOTAL_CH',
                       hintText: '6',
                     ),
                   ),
@@ -130,10 +128,10 @@ class _AddCourseDialogState extends State<AddCourseDialog> {
             // Submit Button
             SizedBox(
               width: double.infinity,
-              height: 44,
+              height: 42,
               child: ElevatedButton(
                 onPressed: _submit,
-                child: const Text('Add Course'),
+                child: Text('[ INITIALIZE MODULE ]', style: AppTheme.monoStyle(fontSize: 12, fontWeight: FontWeight.w800)),
               ),
             ),
           ],

@@ -24,7 +24,7 @@ class ChapterTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
         color: isDone ? AppTheme.surface.withValues(alpha: 0.5) : AppTheme.surface,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(
           color: isDone ? AppTheme.borderSubtle : AppTheme.border,
           width: 1,
@@ -32,21 +32,21 @@ class ChapterTile extends StatelessWidget {
       ),
       child: PressableScale(
         onTap: () => onToggle(!isDone),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(6),
         pressedScale: 0.985,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
           child: Row(
             children: [
-              // Minimalist Flat Checkbox
+              // High-Tech Cyber Checkbox
               AnimatedContainer(
                 duration: const Duration(milliseconds: 140),
                 curve: Curves.easeOutCubic,
-                width: 20,
-                height: 20,
+                width: 18,
+                height: 18,
                 decoration: BoxDecoration(
                   color: isDone ? AppTheme.emerald : Colors.transparent,
-                  borderRadius: BorderRadius.circular(5),
+                  borderRadius: BorderRadius.circular(3),
                   border: Border.all(
                     color: isDone ? AppTheme.emerald : AppTheme.subtleText,
                     width: 1.5,
@@ -55,25 +55,25 @@ class ChapterTile extends StatelessWidget {
                 child: isDone
                     ? const Icon(
                         Icons.check,
-                        size: 14,
-                        color: AppTheme.alabaster,
+                        size: 13,
+                        color: AppTheme.darkBg,
                       )
                     : null,
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
 
-              // Index Tag (JetBrains Mono CH.01)
+              // Technical Tag (CH_01)
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                 decoration: BoxDecoration(
                   color: AppTheme.surfaceElevated,
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(3),
                   border: Border.all(color: AppTheme.borderSubtle),
                 ),
                 child: Text(
-                  'CH.$chFormatted',
+                  'CH_$chFormatted',
                   style: AppTheme.monoStyle(
-                    color: AppTheme.subtleText,
+                    color: isDone ? AppTheme.subtleText : AppTheme.emerald,
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
@@ -82,7 +82,7 @@ class ChapterTile extends StatelessWidget {
               ),
               const SizedBox(width: 10),
 
-              // Title
+              // Chapter Title
               Expanded(
                 child: Text(
                   chapter.title,
@@ -91,7 +91,7 @@ class ChapterTile extends StatelessWidget {
                   style: AppTheme.bodyStyle(
                     color: isDone ? AppTheme.mutedText : AppTheme.alabaster,
                     fontSize: 13,
-                    fontWeight: isDone ? FontWeight.w400 : FontWeight.w500,
+                    fontWeight: isDone ? FontWeight.w400 : FontWeight.w600,
                   ).copyWith(
                     decoration: isDone ? TextDecoration.lineThrough : null,
                     decorationColor: AppTheme.subtleText,
@@ -101,12 +101,12 @@ class ChapterTile extends StatelessWidget {
 
               // Delete Button
               SizedBox(
-                width: 28,
-                height: 28,
+                width: 26,
+                height: 26,
                 child: IconButton(
                   icon: const Icon(
                     Icons.close,
-                    size: 15,
+                    size: 14,
                     color: AppTheme.subtleText,
                   ),
                   padding: EdgeInsets.zero,

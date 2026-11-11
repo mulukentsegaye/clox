@@ -67,11 +67,8 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
           Center(
             child: Container(
               width: 32,
-              height: 3,
-              decoration: BoxDecoration(
-                color: AppTheme.border,
-                borderRadius: BorderRadius.circular(2),
-              ),
+              height: 2,
+              color: AppTheme.border,
             ),
           ),
           const SizedBox(height: 16),
@@ -80,20 +77,21 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                _isBatchMode ? 'Batch Chapters' : 'Add Chapter',
-                style: AppTheme.displayStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
+                _isBatchMode ? '// BATCH_APPEND' : '// APPEND_CHAPTER',
+                style: AppTheme.monoStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w800,
+                  color: AppTheme.emerald,
                 ),
               ),
               GestureDetector(
                 onTap: () => setState(() => _isBatchMode = !_isBatchMode),
                 child: Text(
-                  _isBatchMode ? 'Single Mode' : 'Batch Add',
-                  style: AppTheme.displayStyle(
+                  _isBatchMode ? '[ SINGLE_MODE ]' : '[ BATCH_MODE ]',
+                  style: AppTheme.monoStyle(
                     color: AppTheme.emerald,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -105,9 +103,9 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
             TextFormField(
               controller: _titleController,
               autofocus: true,
-              style: AppTheme.bodyStyle(fontSize: 13),
+              style: AppTheme.monoStyle(fontSize: 12),
               decoration: const InputDecoration(
-                labelText: 'Chapter Title',
+                labelText: 'CHAPTER_TITLE',
                 hintText: 'e.g. Memory Management',
               ),
             ),
@@ -115,9 +113,9 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
             TextFormField(
               controller: _numberController,
               keyboardType: TextInputType.number,
-              style: AppTheme.monoStyle(fontSize: 13),
+              style: AppTheme.monoStyle(fontSize: 12),
               decoration: const InputDecoration(
-                labelText: 'Chapter Number',
+                labelText: 'CHAPTER_INDEX',
               ),
             ),
           ] else ...[
@@ -125,10 +123,10 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
               controller: _batchCountController,
               keyboardType: TextInputType.number,
               autofocus: true,
-              style: AppTheme.monoStyle(fontSize: 13),
+              style: AppTheme.monoStyle(fontSize: 12),
               decoration: InputDecoration(
-                labelText: 'Number of Chapters',
-                helperText: 'Appends CH.${widget.nextChapterNumber} to CH.${widget.nextChapterNumber + (int.tryParse(_batchCountController.text) ?? 3) - 1}',
+                labelText: 'TOTAL_CHAPTERS_TO_APPEND',
+                helperText: 'Appends CH_${widget.nextChapterNumber} .. CH_${widget.nextChapterNumber + (int.tryParse(_batchCountController.text) ?? 3) - 1}',
                 helperStyle: AppTheme.monoStyle(color: AppTheme.subtleText, fontSize: 10),
               ),
             ),
@@ -137,10 +135,13 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
 
           SizedBox(
             width: double.infinity,
-            height: 44,
+            height: 42,
             child: ElevatedButton(
               onPressed: _submit,
-              child: Text(_isBatchMode ? 'Add Chapters' : 'Add Chapter'),
+              child: Text(
+                _isBatchMode ? '[ BATCH APPEND ]' : '[ APPEND CHAPTER ]',
+                style: AppTheme.monoStyle(fontSize: 12, fontWeight: FontWeight.w800),
+              ),
             ),
           ),
         ],

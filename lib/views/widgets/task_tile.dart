@@ -25,7 +25,7 @@ class TaskTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: isDone ? AppTheme.surface.withValues(alpha: 0.5) : AppTheme.surface,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(
           color: isUrgent && !isDone
               ? AppTheme.emeraldBorder
@@ -37,24 +37,24 @@ class TaskTile extends StatelessWidget {
       ),
       child: PressableScale(
         onTap: () => onToggle(!isDone),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(6),
         pressedScale: 0.985,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Minimalist Flat Checkbox
+              // Technical Checkbox
               Padding(
                 padding: const EdgeInsets.only(top: 2),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 140),
                   curve: Curves.easeOutCubic,
-                  width: 20,
-                  height: 20,
+                  width: 18,
+                  height: 18,
                   decoration: BoxDecoration(
                     color: isDone ? AppTheme.emerald : Colors.transparent,
-                    borderRadius: BorderRadius.circular(5),
+                    borderRadius: BorderRadius.circular(3),
                     border: Border.all(
                       color: isDone ? AppTheme.emerald : AppTheme.subtleText,
                       width: 1.5,
@@ -63,34 +63,24 @@ class TaskTile extends StatelessWidget {
                   child: isDone
                       ? const Icon(
                           Icons.check,
-                          size: 14,
-                          color: AppTheme.alabaster,
+                          size: 13,
+                          color: AppTheme.darkBg,
                         )
                       : null,
                 ),
               ),
               const SizedBox(width: 12),
 
-              // Deliverable Body
+              // Target Details
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Type & Due Date meta row
+                    // Meta row
                     Row(
                       children: [
-                        Icon(
-                          task.type.icon,
-                          size: 13,
-                          color: isDone
-                              ? AppTheme.subtleText
-                              : isUrgent
-                                  ? AppTheme.emerald
-                                  : AppTheme.mutedText,
-                        ),
-                        const SizedBox(width: 5),
                         Text(
-                          task.type.label.toUpperCase(),
+                          '[ ${task.type.label.toUpperCase()} ]',
                           style: AppTheme.monoStyle(
                             color: isDone
                                 ? AppTheme.subtleText
@@ -99,13 +89,13 @@ class TaskTile extends StatelessWidget {
                                     : AppTheme.mutedText,
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: 0.4,
+                            letterSpacing: 0.5,
                           ),
                         ),
-                        const SizedBox(width: 6),
+                        const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            '• ${task.formattedDate}',
+                            '// ${task.formattedDate}',
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.monoStyle(
                               color: AppTheme.subtleText,
@@ -123,8 +113,8 @@ class TaskTile extends StatelessWidget {
                       task.title,
                       style: AppTheme.bodyStyle(
                         color: isDone ? AppTheme.mutedText : AppTheme.alabaster,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
                       ).copyWith(
                         decoration: isDone ? TextDecoration.lineThrough : null,
                         decorationColor: AppTheme.subtleText,
@@ -132,7 +122,7 @@ class TaskTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
 
-                    // Countdown Badge
+                    // Countdown Telemetry Badge
                     _buildCountdownBadge(isDone, isUrgent, isOverdue),
                   ],
                 ),
@@ -140,12 +130,12 @@ class TaskTile extends StatelessWidget {
 
               // Delete Action
               SizedBox(
-                width: 28,
-                height: 28,
+                width: 26,
+                height: 26,
                 child: IconButton(
                   icon: const Icon(
                     Icons.close,
-                    size: 15,
+                    size: 14,
                     color: AppTheme.subtleText,
                   ),
                   padding: EdgeInsets.zero,
@@ -187,7 +177,7 @@ class TaskTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(5),
+        borderRadius: BorderRadius.circular(3),
         border: Border.all(color: borderColor, width: 1),
       ),
       child: Text(
@@ -195,7 +185,7 @@ class TaskTile extends StatelessWidget {
         style: AppTheme.monoStyle(
           color: textColor,
           fontSize: 10,
-          fontWeight: isUrgent && !isDone ? FontWeight.w700 : FontWeight.w600,
+          fontWeight: isUrgent && !isDone ? FontWeight.w800 : FontWeight.w600,
         ),
       ),
     );
