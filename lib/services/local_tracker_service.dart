@@ -57,7 +57,7 @@ class LocalTrackerService implements TrackerRepository {
   @override
   Future<List<CourseModel>> getCoursesWithDetails() async {
     await _ensureInitialized();
-    return List.unmodifiable(_courses);
+    return List<CourseModel>.from(_courses);
   }
 
   @override

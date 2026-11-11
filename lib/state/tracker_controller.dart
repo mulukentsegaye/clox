@@ -57,7 +57,7 @@ class TrackerController extends ChangeNotifier {
     notifyListeners();
 
     try {
-      _courses = await repository.getCoursesWithDetails();
+      _courses = List<CourseModel>.from(await repository.getCoursesWithDetails());
     } catch (e) {
       _errorMessage = 'Failed to load courses: $e';
     } finally {

@@ -58,8 +58,8 @@ class TaskModel {
 
   factory TaskModel.fromJson(Map<String, dynamic> json) {
     return TaskModel(
-      id: json['id'] as String,
-      courseId: json['course_id'] as String,
+      id: json['id']?.toString() ?? '',
+      courseId: json['course_id']?.toString() ?? '',
       title: json['title'] as String? ?? 'Untitled Task',
       type: DeliverableType.fromString(json['type'] as String?),
       dueDate: json['due_date'] != null

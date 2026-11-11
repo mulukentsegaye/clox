@@ -17,8 +17,8 @@ class ChapterModel {
 
   factory ChapterModel.fromJson(Map<String, dynamic> json) {
     return ChapterModel(
-      id: json['id'] as String,
-      courseId: json['course_id'] as String,
+      id: json['id']?.toString() ?? '',
+      courseId: json['course_id']?.toString() ?? '',
       title: json['title'] as String? ?? 'Untitled Chapter',
       chapterNumber: (json['chapter_number'] as num?)?.toInt() ?? 1,
       isCompleted: json['is_completed'] as bool? ?? false,

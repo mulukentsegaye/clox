@@ -82,7 +82,7 @@ class CourseModel {
     }
 
     return CourseModel(
-      id: json['id'] as String,
+      id: json['id']?.toString() ?? '',
       name: json['name'] as String? ?? 'Untitled Course',
       code: json['code'] as String?,
       colorHex: json['color_hex'] as String? ?? '#059669',
