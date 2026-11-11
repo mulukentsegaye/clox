@@ -21,13 +21,13 @@ class TaskTile extends StatelessWidget {
     final isOverdue = task.isOverdue;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: isDone ? AppTheme.surface.withValues(alpha: 0.5) : AppTheme.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: isUrgent && !isDone
-              ? AppTheme.emerald.withValues(alpha: 0.4)
+              ? AppTheme.emeraldBorder
               : isDone
                   ? AppTheme.borderSubtle
                   : AppTheme.border,
@@ -37,117 +37,119 @@ class TaskTile extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(10),
           onTap: () => onToggle(!isDone),
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Minimalist Checkbox
+                // Minimalist Flat Checkbox (zero shadow, clean border)
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(8),
-                    onTap: () => onToggle(!isDone),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      width: 22,
-                      height: 22,
-                      decoration: BoxDecoration(
-                        color: isDone ? AppTheme.emerald : Colors.transparent,
-                        borderRadius: BorderRadius.circular(7),
-                        border: Border.all(
-                          color: isDone ? AppTheme.emerald : AppTheme.subtleText,
-                          width: 1.5,
-                        ),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 150),
+                    width: 20,
+                    height: 20,
+                    decoration: BoxDecoration(
+                      color: isDone ? AppTheme.emerald : Colors.transparent,
+                      borderRadius: BorderRadius.circular(5),
+                      border: Border.all(
+                        color: isDone ? AppTheme.emerald : AppTheme.subtleText,
+                        width: 1.5,
                       ),
-                      child: isDone
-                          ? const Icon(
-                              Icons.check,
-                              size: 15,
-                              color: AppTheme.alabaster,
-                            )
-                          : null,
                     ),
+                    child: isDone
+                        ? const Icon(
+                            Icons.check,
+                            size: 14,
+                            color: AppTheme.alabaster,
+                          )
+                        : null,
                   ),
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: 12),
 
-                // Deliverable Details
+                // Deliverable Body (all text wrapped in Expanded/Flexible to prevent overflow)
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Type Chip & Due Date Row
+                      // Type & Due Date meta row
                       Row(
                         children: [
                           Icon(
                             task.type.icon,
-                            size: 14,
+                            size: 13,
                             color: isDone
                                 ? AppTheme.subtleText
                                 : isUrgent
                                     ? AppTheme.emerald
                                     : AppTheme.mutedText,
                           ),
-                          const SizedBox(width: 6),
+                          const SizedBox(width: 5),
                           Text(
                             task.type.label.toUpperCase(),
                             style: TextStyle(
                               color: isDone
                                   ? AppTheme.subtleText
                                   : isUrgent
-                                      ? AppTheme.emeraldLight
+                                      ? AppTheme.emerald
                                       : AppTheme.mutedText,
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
-                              letterSpacing: 0.5,
+                              letterSpacing: 0.4,
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          Text(
-                            '•  ${task.formattedDate}',
-                            style: const TextStyle(
-                              color: AppTheme.subtleText,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w400,
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              '• ${task.formattedDate}',
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: AppTheme.subtleText,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w400,
+                              ),
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 5),
 
-                      // Task Title
+                      // Deliverable Title
                       Text(
                         task.title,
                         style: TextStyle(
                           color: isDone ? AppTheme.mutedText : AppTheme.alabaster,
-                          fontSize: 15,
+                          fontSize: 14,
                           fontWeight: FontWeight.w500,
                           decoration: isDone ? TextDecoration.lineThrough : null,
-                          decorationColor: AppTheme.mutedText,
+                          decorationColor: AppTheme.subtleText,
                         ),
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 8),
 
-                      // Countdown Badge
+                      // Countdown Badge (crisp, flat, no glow)
                       _buildCountdownBadge(isDone, isUrgent, isOverdue),
                     ],
                   ),
                 ),
 
-                // Delete Action
-                IconButton(
-                  icon: const Icon(
-                    Icons.close,
-                    size: 16,
-                    color: AppTheme.subtleText,
+                // Delete Action (compact, no overflow)
+                SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: IconButton(
+                    icon: const Icon(
+                      Icons.close,
+                      size: 15,
+                      color: AppTheme.subtleText,
+                    ),
+                    padding: EdgeInsets.zero,
+                    splashRadius: 14,
+                    onPressed: onDelete,
                   ),
-                  splashRadius: 18,
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-                  onPressed: onDelete,
                 ),
               ],
             ),
@@ -159,48 +161,41 @@ class TaskTile extends StatelessWidget {
 
   Widget _buildCountdownBadge(bool isDone, bool isUrgent, bool isOverdue) {
     Color bgColor;
+    Color borderColor;
     Color textColor;
-    IconData? badgeIcon;
 
     if (isDone) {
       bgColor = AppTheme.surfaceElevated;
+      borderColor = AppTheme.borderSubtle;
       textColor = AppTheme.subtleText;
-      badgeIcon = Icons.check_circle_outline;
     } else if (isOverdue) {
-      bgColor = AppTheme.errorRed.withValues(alpha: 0.15);
+      bgColor = AppTheme.errorSurface;
+      borderColor = AppTheme.errorRed.withValues(alpha: 0.3);
       textColor = AppTheme.errorRed;
-      badgeIcon = Icons.error_outline;
     } else if (isUrgent) {
-      // Emerald emphasis for urgent countdowns
-      bgColor = AppTheme.emerald.withValues(alpha: 0.2);
-      textColor = AppTheme.emeraldLight;
-      badgeIcon = Icons.timer_outlined;
+      bgColor = AppTheme.emeraldSurface;
+      borderColor = AppTheme.emeraldBorder;
+      textColor = AppTheme.emerald;
     } else {
       bgColor = AppTheme.surfaceElevated;
+      borderColor = AppTheme.border;
       textColor = AppTheme.mutedText;
-      badgeIcon = Icons.calendar_today_outlined;
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(5),
+        border: Border.all(color: borderColor, width: 1),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(badgeIcon, size: 12, color: textColor),
-          const SizedBox(width: 5),
-          Text(
-            task.countdownLabel,
-            style: TextStyle(
-              color: textColor,
-              fontSize: 11,
-              fontWeight: isUrgent && !isDone ? FontWeight.w700 : FontWeight.w500,
-            ),
-          ),
-        ],
+      child: Text(
+        task.countdownLabel,
+        style: TextStyle(
+          color: textColor,
+          fontSize: 10,
+          fontWeight: isUrgent && !isDone ? FontWeight.w700 : FontWeight.w500,
+        ),
       ),
     );
   }

@@ -17,12 +17,13 @@ class ChapterTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDone = chapter.isCompleted;
+    final chFormatted = chapter.chapterNumber.toString().padLeft(2, '0');
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
+      margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
-        color: isDone ? AppTheme.surface.withValues(alpha: 0.6) : AppTheme.surface,
-        borderRadius: BorderRadius.circular(14),
+        color: isDone ? AppTheme.surface.withValues(alpha: 0.5) : AppTheme.surface,
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: isDone ? AppTheme.borderSubtle : AppTheme.border,
           width: 1,
@@ -31,20 +32,20 @@ class ChapterTile extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(10),
           onTap: () => onToggle(!isDone),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: Row(
               children: [
-                // Minimalist Custom Checkbox
+                // Minimalist Flat Checkbox (0 shadow)
                 AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  width: 24,
-                  height: 24,
+                  duration: const Duration(milliseconds: 150),
+                  width: 20,
+                  height: 20,
                   decoration: BoxDecoration(
                     color: isDone ? AppTheme.emerald : Colors.transparent,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(5),
                     border: Border.all(
                       color: isDone ? AppTheme.emerald : AppTheme.subtleText,
                       width: 1.5,
@@ -53,22 +54,23 @@ class ChapterTile extends StatelessWidget {
                   child: isDone
                       ? const Icon(
                           Icons.check,
-                          size: 16,
+                          size: 14,
                           color: AppTheme.alabaster,
                         )
                       : null,
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: 12),
 
-                // Chapter Number Tag
+                // Index Tag (Architectural / Monospace CH.01)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
                     color: AppTheme.surfaceElevated,
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(color: AppTheme.borderSubtle),
                   ),
                   child: Text(
-                    'CH ${chapter.chapterNumber}',
+                    'CH.$chFormatted',
                     style: const TextStyle(
                       color: AppTheme.subtleText,
                       fontSize: 10,
@@ -77,33 +79,38 @@ class ChapterTile extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 10),
 
-                // Chapter Title
+                // Title
                 Expanded(
                   child: Text(
                     chapter.title,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
                     style: TextStyle(
                       color: isDone ? AppTheme.mutedText : AppTheme.alabaster,
-                      fontSize: 14,
+                      fontSize: 13,
                       fontWeight: isDone ? FontWeight.w400 : FontWeight.w500,
                       decoration: isDone ? TextDecoration.lineThrough : null,
-                      decorationColor: AppTheme.mutedText,
+                      decorationColor: AppTheme.subtleText,
                     ),
                   ),
                 ),
 
-                // Delete Button
-                IconButton(
-                  icon: const Icon(
-                    Icons.close,
-                    size: 16,
-                    color: AppTheme.subtleText,
+                // Delete Button (compact, no overflow)
+                SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: IconButton(
+                    icon: const Icon(
+                      Icons.close,
+                      size: 15,
+                      color: AppTheme.subtleText,
+                    ),
+                    padding: EdgeInsets.zero,
+                    splashRadius: 14,
+                    onPressed: onDelete,
                   ),
-                  splashRadius: 18,
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-                  onPressed: onDelete,
                 ),
               ],
             ),

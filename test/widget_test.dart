@@ -33,10 +33,10 @@ void main() {
     final twoDaysAgo = today.subtract(const Duration(days: 2));
 
     expect(DateFormatter.getCountdownLabel(today), 'Due today');
-    expect(DateFormatter.getCountdownLabel(tomorrow), '1 day left');
-    expect(DateFormatter.getCountdownLabel(fourDaysLater), '4 days left');
-    expect(DateFormatter.getCountdownLabel(twoDaysAgo), '2 days overdue');
-    expect(DateFormatter.getCountdownLabel(tomorrow, isCompleted: true), 'Completed');
+    expect(DateFormatter.getCountdownLabel(tomorrow), '1d left');
+    expect(DateFormatter.getCountdownLabel(fourDaysLater), '4d left');
+    expect(DateFormatter.getCountdownLabel(twoDaysAgo), '2d overdue');
+    expect(DateFormatter.getCountdownLabel(tomorrow, isCompleted: true), 'Done');
   });
 
   testWidgets('Renders S-Tracker Dashboard with enrolled courses', (WidgetTester tester) async {
@@ -46,8 +46,8 @@ void main() {
     await tester.pumpWidget(STrackerApp(controller: controller));
     await tester.pumpAndSettle();
 
-    expect(find.text('S-TRACKER'), findsOneWidget);
-    expect(find.text('Academics'), findsOneWidget);
-    expect(find.text('COURSES'), findsOneWidget);
+    expect(find.text('ACADEMICS'), findsOneWidget);
+    expect(find.text('S-Tracker'), findsOneWidget);
+    expect(find.textContaining('ENROLLED COURSES'), findsOneWidget);
   });
 }

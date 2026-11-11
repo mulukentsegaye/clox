@@ -53,12 +53,12 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return SingleChildScrollView(
       padding: EdgeInsets.only(
         left: 20,
         right: 20,
-        top: 24,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+        top: 20,
+        bottom: MediaQuery.of(context).viewInsets.bottom + 20,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -66,53 +66,57 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
         children: [
           Center(
             child: Container(
-              width: 36,
-              height: 4,
+              width: 32,
+              height: 3,
               decoration: BoxDecoration(
                 color: AppTheme.border,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
 
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                _isBatchMode ? 'Batch Add Chapters' : 'Add Chapter',
+                _isBatchMode ? 'Batch Chapters' : 'Add Chapter',
                 style: const TextStyle(
                   color: AppTheme.alabaster,
-                  fontSize: 20,
+                  fontSize: 18,
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              TextButton(
-                onPressed: () => setState(() => _isBatchMode = !_isBatchMode),
+              GestureDetector(
+                onTap: () => setState(() => _isBatchMode = !_isBatchMode),
                 child: Text(
-                  _isBatchMode ? 'Switch to Single' : 'Batch Add',
-                  style: const TextStyle(color: AppTheme.emerald, fontSize: 13),
+                  _isBatchMode ? 'Single Mode' : 'Batch Add',
+                  style: const TextStyle(
+                    color: AppTheme.emerald,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
 
           if (!_isBatchMode) ...[
             TextFormField(
               controller: _titleController,
               autofocus: true,
-              style: const TextStyle(color: AppTheme.alabaster, fontSize: 14),
+              style: const TextStyle(color: AppTheme.alabaster, fontSize: 13),
               decoration: const InputDecoration(
                 labelText: 'Chapter Title',
                 hintText: 'e.g. Memory Management',
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             TextFormField(
               controller: _numberController,
               keyboardType: TextInputType.number,
-              style: const TextStyle(color: AppTheme.alabaster, fontSize: 14),
+              style: const TextStyle(color: AppTheme.alabaster, fontSize: 13),
               decoration: const InputDecoration(
                 labelText: 'Chapter Number',
               ),
@@ -122,18 +126,19 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
               controller: _batchCountController,
               keyboardType: TextInputType.number,
               autofocus: true,
-              style: const TextStyle(color: AppTheme.alabaster, fontSize: 14),
+              style: const TextStyle(color: AppTheme.alabaster, fontSize: 13),
               decoration: InputDecoration(
-                labelText: 'Number of Chapters to Add',
-                helperText: 'Will append numbered chapters starting from CH ${widget.nextChapterNumber}',
-                helperStyle: const TextStyle(color: AppTheme.subtleText, fontSize: 12),
+                labelText: 'Number of Chapters',
+                helperText: 'Appends CH.${widget.nextChapterNumber} to CH.${widget.nextChapterNumber + (int.tryParse(_batchCountController.text) ?? 3) - 1}',
+                helperStyle: const TextStyle(color: AppTheme.subtleText, fontSize: 11),
               ),
             ),
           ],
-          const SizedBox(height: 24),
+          const SizedBox(height: 20),
 
           SizedBox(
             width: double.infinity,
+            height: 44,
             child: ElevatedButton(
               onPressed: _submit,
               child: Text(_isBatchMode ? 'Add Chapters' : 'Add Chapter'),

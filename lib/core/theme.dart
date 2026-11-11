@@ -1,25 +1,28 @@
 import 'package:flutter/material.dart';
 
-/// App theme defining the minimal, modern dark design system for S-Tracker.
+/// App theme defining a unique, clean, flat architectural dark design system.
+/// Zero shadows, crisp hairline borders, matte surfaces, and clean non-glowing emerald accents.
 class AppTheme {
-  // Brand colors requested by design guidelines
-  static const Color alabaster = Color(0xFFFBFBF9); // Primary warm typography & headers
-  static const Color emerald = Color(0xFF059669);   // Primary emphasis (progress, urgency)
-  static const Color emeraldLight = Color(0xFF10B981);
+  // Primary typography & accents
+  static const Color alabaster = Color(0xFFF5F5F3);   // Warm alabaster for crisp primary text
+  static const Color emerald = Color(0xFF059669);     // Mature deep emerald (non-glowing, neat)
   static const Color emeraldDark = Color(0xFF047857);
+  static const Color emeraldSurface = Color(0xFF13221C); // Subtle matte dark green surface
+  static const Color emeraldBorder = Color(0xFF1E4334);  // Precise border for emerald highlights
 
-  // Surface and canvas colors for modern dark mode
-  static const Color darkBg = Color(0xFF0B0E14);
-  static const Color surface = Color(0xFF141824);
-  static const Color surfaceElevated = Color(0xFF1C2232);
-  static const Color border = Color(0xFF252D3F);
-  static const Color borderSubtle = Color(0xFF1A2230);
+  // Matte background & surfaces (no shadows, flat architectural aesthetic)
+  static const Color darkBg = Color(0xFF0F1013);
+  static const Color surface = Color(0xFF16181D);
+  static const Color surfaceElevated = Color(0xFF1E2027);
+  static const Color border = Color(0xFF282B34);
+  static const Color borderSubtle = Color(0xFF20222A);
 
-  // Muted typography colors
-  static const Color mutedText = Color(0xFF94A3B8);
-  static const Color subtleText = Color(0xFF64748B);
-  static const Color errorRed = Color(0xFFEF4444);
-  static const Color warningOrange = Color(0xFFF59E0B);
+  // Muted and subtle typography
+  static const Color mutedText = Color(0xFF8E93A0);
+  static const Color subtleText = Color(0xFF5D6270);
+  static const Color errorRed = Color(0xFFE05252);
+  static const Color errorSurface = Color(0xFF261616);
+  static const Color warningOrange = Color(0xFFD97706);
 
   static ThemeData get darkTheme {
     return ThemeData(
@@ -27,41 +30,44 @@ class AppTheme {
       brightness: Brightness.dark,
       scaffoldBackgroundColor: darkBg,
       primaryColor: emerald,
+      shadowColor: Colors.transparent, // Zero shadows across the whole app
       colorScheme: const ColorScheme.dark(
         primary: emerald,
-        secondary: emeraldLight,
+        secondary: emeraldDark,
         surface: surface,
         error: errorRed,
         onPrimary: alabaster,
         onSurface: alabaster,
+        shadow: Colors.transparent,
       ),
       fontFamily: null,
       textTheme: const TextTheme(
         headlineLarge: TextStyle(
           color: alabaster,
-          fontSize: 28,
+          fontSize: 26,
           fontWeight: FontWeight.w700,
-          letterSpacing: -0.5,
+          letterSpacing: -0.4,
         ),
         headlineMedium: TextStyle(
           color: alabaster,
-          fontSize: 22,
+          fontSize: 20,
           fontWeight: FontWeight.w600,
-          letterSpacing: -0.3,
+          letterSpacing: -0.2,
         ),
         titleLarge: TextStyle(
           color: alabaster,
-          fontSize: 18,
+          fontSize: 17,
           fontWeight: FontWeight.w600,
+          letterSpacing: -0.1,
         ),
         titleMedium: TextStyle(
           color: alabaster,
-          fontSize: 15,
+          fontSize: 14,
           fontWeight: FontWeight.w500,
         ),
         bodyLarge: TextStyle(
           color: alabaster,
-          fontSize: 15,
+          fontSize: 14,
           fontWeight: FontWeight.w400,
           height: 1.4,
         ),
@@ -75,20 +81,22 @@ class AppTheme {
           color: alabaster,
           fontSize: 13,
           fontWeight: FontWeight.w600,
+          letterSpacing: 0.1,
         ),
         labelSmall: TextStyle(
           color: subtleText,
           fontSize: 11,
           fontWeight: FontWeight.w500,
-          letterSpacing: 0.2,
+          letterSpacing: 0.3,
         ),
       ),
       cardTheme: CardThemeData(
         color: surface,
         elevation: 0,
+        shadowColor: Colors.transparent,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           side: const BorderSide(color: border, width: 1),
         ),
       ),
@@ -96,12 +104,13 @@ class AppTheme {
         backgroundColor: darkBg,
         elevation: 0,
         scrolledUnderElevation: 0,
+        shadowColor: Colors.transparent,
         centerTitle: false,
         titleTextStyle: TextStyle(
           color: alabaster,
-          fontSize: 20,
+          fontSize: 18,
           fontWeight: FontWeight.w700,
-          letterSpacing: -0.3,
+          letterSpacing: -0.2,
         ),
         iconTheme: IconThemeData(color: alabaster),
       ),
@@ -112,30 +121,30 @@ class AppTheme {
         indicatorSize: TabBarIndicatorSize.tab,
         dividerColor: border,
         labelStyle: TextStyle(
-          fontSize: 14,
+          fontSize: 13,
           fontWeight: FontWeight.w600,
         ),
         unselectedLabelStyle: TextStyle(
-          fontSize: 14,
+          fontSize: 13,
           fontWeight: FontWeight.w500,
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: surfaceElevated,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        hintStyle: const TextStyle(color: subtleText, fontSize: 14),
-        labelStyle: const TextStyle(color: mutedText, fontSize: 14),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        hintStyle: const TextStyle(color: subtleText, fontSize: 13),
+        labelStyle: const TextStyle(color: mutedText, fontSize: 13),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: border),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: emerald, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: errorRed),
         ),
       ),
@@ -144,27 +153,29 @@ class AppTheme {
           backgroundColor: emerald,
           foregroundColor: alabaster,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          shadowColor: Colors.transparent,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
           ),
           textStyle: const TextStyle(
-            fontSize: 14,
+            fontSize: 13,
             fontWeight: FontWeight.w600,
-            letterSpacing: 0.1,
           ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: alabaster,
+          elevation: 0,
+          shadowColor: Colors.transparent,
           side: const BorderSide(color: border),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
           ),
           textStyle: const TextStyle(
-            fontSize: 14,
+            fontSize: 13,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -172,14 +183,28 @@ class AppTheme {
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: emerald,
         foregroundColor: alabaster,
-        elevation: 2,
+        elevation: 0,
+        focusElevation: 0,
+        hoverElevation: 0,
+        highlightElevation: 0,
+        disabledElevation: 0,
         shape: CircleBorder(),
       ),
       bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
+        elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+          side: BorderSide(color: border, width: 1),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: const BorderSide(color: border),
         ),
       ),
     );

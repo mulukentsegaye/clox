@@ -39,31 +39,32 @@ class _DashboardViewState extends State<DashboardView> {
       builder: (ctx) => AlertDialog(
         backgroundColor: AppTheme.surfaceElevated,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           side: const BorderSide(color: AppTheme.border),
         ),
         title: const Text(
           'Delete Course',
-          style: TextStyle(color: AppTheme.alabaster, fontSize: 18),
+          style: TextStyle(color: AppTheme.alabaster, fontSize: 16, fontWeight: FontWeight.w600),
         ),
         content: Text(
-          'Are you sure you want to delete "${course.name}"? All chapters and deliverables will be permanently removed.',
-          style: const TextStyle(color: AppTheme.mutedText, fontSize: 14),
+          'Delete "${course.name}"? Chapters and deliverables will be removed.',
+          style: const TextStyle(color: AppTheme.mutedText, fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel', style: TextStyle(color: AppTheme.mutedText)),
+            child: const Text('Cancel', style: TextStyle(color: AppTheme.mutedText, fontSize: 13)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: AppTheme.errorRed,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             ),
             onPressed: () {
               Navigator.of(ctx).pop();
               widget.controller.deleteCourse(course.id);
             },
-            child: const Text('Delete'),
+            child: const Text('Delete', style: TextStyle(fontSize: 13)),
           ),
         ],
       ),
@@ -73,54 +74,56 @@ class _DashboardViewState extends State<DashboardView> {
   void _showConfigInfo() {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       builder: (ctx) => Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Center(
               child: Container(
-                width: 36,
-                height: 4,
+                width: 32,
+                height: 3,
                 decoration: BoxDecoration(
                   color: AppTheme.border,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 16),
             Row(
               children: [
                 Icon(
-                  SupabaseConfig.isConfigured ? Icons.cloud_done : Icons.dns_outlined,
+                  SupabaseConfig.isConfigured ? Icons.cloud_outlined : Icons.storage_outlined,
                   color: AppTheme.emerald,
-                  size: 22,
+                  size: 20,
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 8),
                 Text(
-                  SupabaseConfig.isConfigured ? 'Connected to Supabase' : 'Offline / Demo Mode',
+                  SupabaseConfig.isConfigured ? 'Supabase Connected' : 'Local Storage Mode',
                   style: const TextStyle(
                     color: AppTheme.alabaster,
-                    fontSize: 18,
+                    fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             Text(
               SupabaseConfig.isConfigured
-                  ? 'Your data synchronizes directly with your Supabase backend: ${SupabaseConfig.supabaseUrl}'
-                  : 'Currently running in Local Demo Mode. To connect to live Supabase, run the schema in "supabase/schema.sql" and supply SUPABASE_URL & SUPABASE_ANON_KEY in "lib/core/supabase_config.dart".',
-              style: const TextStyle(color: AppTheme.mutedText, fontSize: 13, height: 1.5),
+                  ? 'Active backend: ${SupabaseConfig.supabaseUrl}'
+                  : 'Currently operating locally with instant in-memory storage. To connect live Supabase, configure "lib/core/supabase_config.dart".',
+              style: const TextStyle(color: AppTheme.mutedText, fontSize: 13, height: 1.4),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 18),
             SizedBox(
               width: double.infinity,
+              height: 42,
               child: ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
-                child: const Text('Got it'),
+                child: const Text('Close'),
               ),
             ),
           ],
@@ -147,14 +150,14 @@ class _DashboardViewState extends State<DashboardView> {
               onRefresh: () => widget.controller.loadCourses(),
               child: CustomScrollView(
                 slivers: [
-                  // Minimalist App Header
+                  // App Header & Metrics
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+                      padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Top bar: Branding & Backend status pill
+                          // Top Bar
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -162,43 +165,43 @@ class _DashboardViewState extends State<DashboardView> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'S-TRACKER',
+                                    'ACADEMICS',
                                     style: TextStyle(
                                       color: AppTheme.subtleText,
-                                      fontSize: 11,
+                                      fontSize: 10,
                                       fontWeight: FontWeight.w700,
-                                      letterSpacing: 1.5,
+                                      letterSpacing: 1.2,
                                     ),
                                   ),
-                                  SizedBox(height: 4),
+                                  SizedBox(height: 2),
                                   Text(
-                                    'Academics',
+                                    'S-Tracker',
                                     style: TextStyle(
                                       color: AppTheme.alabaster,
-                                      fontSize: 26,
+                                      fontSize: 22,
                                       fontWeight: FontWeight.w800,
-                                      letterSpacing: -0.5,
+                                      letterSpacing: -0.4,
                                     ),
                                   ),
                                 ],
                               ),
-                              // Supabase Status Pill
+                              // Backend Status Pill (flat, zero shadow, neat)
                               InkWell(
                                 onTap: _showConfigInfo,
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(6),
                                 child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                   decoration: BoxDecoration(
                                     color: AppTheme.surfaceElevated,
-                                    borderRadius: BorderRadius.circular(20),
+                                    borderRadius: BorderRadius.circular(6),
                                     border: Border.all(color: AppTheme.border),
                                   ),
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Container(
-                                        width: 7,
-                                        height: 7,
+                                        width: 6,
+                                        height: 6,
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
                                           color: SupabaseConfig.isConfigured
@@ -208,11 +211,11 @@ class _DashboardViewState extends State<DashboardView> {
                                       ),
                                       const SizedBox(width: 6),
                                       Text(
-                                        SupabaseConfig.isConfigured ? 'Supabase' : 'Local Demo',
+                                        SupabaseConfig.isConfigured ? 'Supabase' : 'Local',
                                         style: const TextStyle(
                                           color: AppTheme.mutedText,
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.w500,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w600,
                                         ),
                                       ),
                                     ],
@@ -221,68 +224,71 @@ class _DashboardViewState extends State<DashboardView> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 18),
 
-                          // Clean Low-Density Metric Strip
+                          // Clean Flat Metric Strip (No overflow guaranteed)
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                             decoration: BoxDecoration(
                               color: AppTheme.surface,
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(10),
                               border: Border.all(color: AppTheme.border),
                             ),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
                             child: Row(
                               children: [
                                 Expanded(
                                   child: _buildMetricItem(
-                                    label: 'ENROLLED',
+                                    label: 'COURSES',
                                     value: '${courses.length}',
-                                    suffix: 'courses',
                                   ),
                                 ),
-                                Container(width: 1, height: 32, color: AppTheme.border),
+                                Container(width: 1, height: 28, color: AppTheme.border),
                                 Expanded(
                                   child: _buildMetricItem(
-                                    label: 'AVG PROGRESS',
+                                    label: 'PROGRESS',
                                     value: '${avgProgress.toStringAsFixed(0)}%',
                                     valueColor: AppTheme.emerald,
                                   ),
                                 ),
-                                Container(width: 1, height: 32, color: AppTheme.border),
+                                Container(width: 1, height: 28, color: AppTheme.border),
                                 Expanded(
                                   child: _buildMetricItem(
                                     label: 'DUE SOON',
                                     value: '$totalUrgent',
-                                    valueColor: totalUrgent > 0 ? AppTheme.emeraldLight : AppTheme.alabaster,
-                                    suffix: 'tasks',
+                                    valueColor: totalUrgent > 0 ? AppTheme.emerald : AppTheme.alabaster,
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                          const SizedBox(height: 28),
+                          const SizedBox(height: 20),
 
-                          // Section Title & Add Action
+                          // Courses Section Header
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Text(
-                                'COURSES',
-                                style: TextStyle(
+                              Text(
+                                'ENROLLED COURSES (${courses.length})',
+                                style: const TextStyle(
                                   color: AppTheme.subtleText,
-                                  fontSize: 12,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w700,
-                                  letterSpacing: 0.8,
+                                  letterSpacing: 0.6,
                                 ),
                               ),
-                              TextButton.icon(
-                                onPressed: _showAddCourseDialog,
-                                style: TextButton.styleFrom(
-                                  foregroundColor: AppTheme.emerald,
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              GestureDetector(
+                                onTap: _showAddCourseDialog,
+                                child: const Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+                                  child: Text(
+                                    '+ Add Course',
+                                    style: TextStyle(
+                                      color: AppTheme.emerald,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
                                 ),
-                                icon: const Icon(Icons.add, size: 16),
-                                label: const Text('Add Course', style: TextStyle(fontWeight: FontWeight.w600)),
                               ),
                             ],
                           ),
@@ -291,11 +297,14 @@ class _DashboardViewState extends State<DashboardView> {
                     ),
                   ),
 
-                  // Course List
+                  // Course List or Empty State
                   if (isLoading && courses.isEmpty)
                     const SliverFillRemaining(
                       child: Center(
-                        child: CircularProgressIndicator(color: AppTheme.emerald),
+                        child: CircularProgressIndicator(
+                          color: AppTheme.emerald,
+                          strokeWidth: 2,
+                        ),
                       ),
                     )
                   else if (courses.isEmpty)
@@ -303,31 +312,30 @@ class _DashboardViewState extends State<DashboardView> {
                       hasScrollBody: false,
                       child: Center(
                         child: Padding(
-                          padding: const EdgeInsets.all(32),
+                          padding: const EdgeInsets.all(28),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(Icons.auto_stories_outlined, size: 48, color: AppTheme.subtleText),
-                              const SizedBox(height: 16),
+                              const Icon(Icons.school_outlined, size: 40, color: AppTheme.subtleText),
+                              const SizedBox(height: 12),
                               const Text(
-                                'No courses tracked yet',
+                                'No courses enrolled',
                                 style: TextStyle(
                                   color: AppTheme.alabaster,
-                                  fontSize: 16,
+                                  fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
-                              const SizedBox(height: 8),
+                              const SizedBox(height: 6),
                               const Text(
-                                'Add your subjects to monitor chapter checklists and deadline countdowns.',
+                                'Add a subject to track chapter progress and assignments.',
                                 textAlign: TextAlign.center,
-                                style: TextStyle(color: AppTheme.mutedText, fontSize: 13),
+                                style: TextStyle(color: AppTheme.mutedText, fontSize: 12),
                               ),
-                              const SizedBox(height: 24),
-                              ElevatedButton.icon(
+                              const SizedBox(height: 16),
+                              OutlinedButton(
                                 onPressed: _showAddCourseDialog,
-                                icon: const Icon(Icons.add, size: 18),
-                                label: const Text('Add Your First Course'),
+                                child: const Text('Add Course'),
                               ),
                             ],
                           ),
@@ -336,7 +344,7 @@ class _DashboardViewState extends State<DashboardView> {
                     )
                   else
                     SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 80),
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 80),
                       sliver: SliverList(
                         delegate: SliverChildBuilderDelegate(
                           (context, index) {
@@ -367,7 +375,7 @@ class _DashboardViewState extends State<DashboardView> {
           floatingActionButton: FloatingActionButton(
             onPressed: _showAddCourseDialog,
             tooltip: 'Add Course',
-            child: const Icon(Icons.add),
+            child: const Icon(Icons.add, size: 22),
           ),
         );
       },
@@ -377,46 +385,31 @@ class _DashboardViewState extends State<DashboardView> {
   Widget _buildMetricItem({
     required String label,
     required String value,
-    String? suffix,
     Color? valueColor,
   }) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           label,
           style: const TextStyle(
             color: AppTheme.subtleText,
-            fontSize: 10,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.5,
+            fontSize: 9,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.6,
           ),
         ),
-        const SizedBox(height: 4),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
-          children: [
-            Text(
-              value,
-              style: TextStyle(
-                color: valueColor ?? AppTheme.alabaster,
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-              ),
+        const SizedBox(height: 2),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            value,
+            style: TextStyle(
+              color: valueColor ?? AppTheme.alabaster,
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
             ),
-            if (suffix != null) ...[
-              const SizedBox(width: 4),
-              Text(
-                suffix,
-                style: const TextStyle(
-                  color: AppTheme.subtleText,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-            ],
-          ],
+          ),
         ),
       ],
     );

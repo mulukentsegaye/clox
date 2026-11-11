@@ -15,7 +15,6 @@ class DateFormatter {
   }
 
   /// Calculates the integer number of calendar days left until [dueDate].
-  /// Normalized to the start of today and start of due date.
   static int getDaysDifference(DateTime dueDate) {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
@@ -23,34 +22,44 @@ class DateFormatter {
     return target.difference(today).inDays;
   }
 
-  /// Returns a clean, concise countdown string.
-  /// Examples: 'Due today', '1 day left', '4 days left', '2 days overdue', 'Completed'.
+  /// Clean, concise countdown string that never overflows in badges.
   static String getCountdownLabel(DateTime dueDate, {bool isCompleted = false}) {
-    if (isCompleted) return 'Completed';
+    if (isCompleted) return 'Done';
 
     final days = getDaysDifference(dueDate);
 
     if (days < -1) {
-      return '${-days} days overdue';
+      return '${-days}d overdue';
     } else if (days == -1) {
-      return '1 day overdue';
+      return '1d overdue';
     } else if (days == 0) {
       return 'Due today';
     } else if (days == 1) {
-      return '1 day left';
+      return '1d left';
     } else {
-      return '$days days left';
+      return '${days}d left';
     }
   }
 
-  /// Returns true if the task is due soon (today or within the next 3 days) and not overdue.
+  /// Detailed string for headers/tooltips.
+  static String getDetailedCountdown(DateTime dueDate, {bool isCompleted = false}) {
+    if (isCompleted) return 'Completed';
+    final days = getDaysDifference(dueDate);
+    if (days < -1) return '${-days} days overdue';
+    if (days == -1) return '1 day overdue';
+    if (days == 0) return 'Due today';
+    if (days == 1) return '1 day left';
+    return '$days days left';
+  }
+
+  /// Returns true if the task is due soon (today or within 3 days).
   static bool isUrgent(DateTime dueDate, {bool isCompleted = false}) {
     if (isCompleted) return false;
     final days = getDaysDifference(dueDate);
     return days >= 0 && days <= 3;
   }
 
-  /// Returns true if the task deadline has passed and it is not completed.
+  /// Returns true if overdue.
   static bool isOverdue(DateTime dueDate, {bool isCompleted = false}) {
     if (isCompleted) return false;
     final days = getDaysDifference(dueDate);

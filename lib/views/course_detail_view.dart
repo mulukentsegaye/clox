@@ -104,137 +104,121 @@ class _CourseDetailViewState extends State<CourseDetailView>
           appBar: AppBar(
             title: Text(
               course.name,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
             actions: [
-              if (course.code != null)
+              if (course.code != null && course.code!.trim().isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(right: 16),
                   child: Center(
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                       decoration: BoxDecoration(
                         color: AppTheme.surfaceElevated,
-                        borderRadius: BorderRadius.circular(6),
+                        borderRadius: BorderRadius.circular(5),
                         border: Border.all(color: AppTheme.border),
                       ),
                       child: Text(
                         course.code!.toUpperCase(),
                         style: const TextStyle(
                           color: AppTheme.mutedText,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.5,
                         ),
                       ),
                     ),
                   ),
                 ),
             ],
-            bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(100),
-              child: Column(
-                children: [
-                  // Progress summary strip
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-                    child: Column(
+          ),
+          body: Column(
+            children: [
+              // Flat Header Overview Strip (No overflow, cleanly bounded)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                decoration: const BoxDecoration(
+                  color: AppTheme.surface,
+                  border: Border(
+                    bottom: BorderSide(color: AppTheme.border, width: 1),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'Progress: ${course.completedChapters} of ${course.totalChapters} chapters completed',
-                              style: const TextStyle(
-                                color: AppTheme.mutedText,
-                                fontSize: 13,
-                              ),
+                        Flexible(
+                          child: Text(
+                            '${course.completedChapters} of ${course.totalChapters} chapters completed',
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: AppTheme.mutedText,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
                             ),
-                            Text(
-                              '${percentage.toStringAsFixed(percentage.truncateToDouble() == percentage ? 0 : 1)}%',
-                              style: const TextStyle(
-                                color: AppTheme.emerald,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
-                        const SizedBox(height: 8),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(4),
-                          child: LinearProgressIndicator(
-                            value: course.progressRatio,
-                            minHeight: 6,
-                            backgroundColor: AppTheme.surfaceElevated,
-                            valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.emerald),
+                        const SizedBox(width: 8),
+                        Text(
+                          '${percentage.toStringAsFixed(percentage.truncateToDouble() == percentage ? 0 : 1)}%',
+                          style: const TextStyle(
+                            color: AppTheme.emerald,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 8),
-
-                  // Two tabs: Chapters & Deliverables
-                  TabBar(
-                    controller: _tabController,
-                    tabs: [
-                      Tab(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Text('Chapters'),
-                            const SizedBox(width: 6),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                              decoration: BoxDecoration(
-                                color: AppTheme.surfaceElevated,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Text(
-                                '${course.totalChapters}',
-                                style: const TextStyle(fontSize: 11, color: AppTheme.mutedText),
-                              ),
-                            ),
-                          ],
-                        ),
+                    const SizedBox(height: 8),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(2),
+                      child: LinearProgressIndicator(
+                        value: course.progressRatio,
+                        minHeight: 4,
+                        backgroundColor: AppTheme.surfaceElevated,
+                        valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.emerald),
                       ),
-                      Tab(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Text('Deliverables'),
-                            const SizedBox(width: 6),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                              decoration: BoxDecoration(
-                                color: AppTheme.surfaceElevated,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Text(
-                                '${course.tasks.length}',
-                                style: const TextStyle(fontSize: 11, color: AppTheme.mutedText),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ),
-          body: TabBarView(
-            controller: _tabController,
-            children: [
-              // Tab 1: Chapters Checklist
-              _buildChaptersTab(course),
 
-              // Tab 2: Deliverables (Sorted by deadline)
-              _buildDeliverablesTab(course),
+              // Minimalist Tab Bar (Zero shadow, crisp tabs that never overflow)
+              Container(
+                height: 44,
+                decoration: const BoxDecoration(
+                  color: AppTheme.darkBg,
+                  border: Border(
+                    bottom: BorderSide(color: AppTheme.border, width: 1),
+                  ),
+                ),
+                child: TabBar(
+                  controller: _tabController,
+                  tabs: [
+                    Tab(text: 'Chapters (${course.totalChapters})'),
+                    Tab(text: 'Deliverables (${course.tasks.length})'),
+                  ],
+                ),
+              ),
+
+              // Tab Views
+              Expanded(
+                child: TabBarView(
+                  controller: _tabController,
+                  children: [
+                    _buildChaptersTab(course),
+                    _buildDeliverablesTab(course),
+                  ],
+                ),
+              ),
             ],
           ),
-          floatingActionButton: FloatingActionButton.extended(
+          // Clean circular FAB (no text overflow on small screens)
+          floatingActionButton: FloatingActionButton(
             onPressed: () {
               if (_tabController.index == 0) {
                 _showAddChapterDialog(course);
@@ -242,11 +226,8 @@ class _CourseDetailViewState extends State<CourseDetailView>
                 _showAddTaskDialog(course);
               }
             },
-            icon: const Icon(Icons.add, size: 20),
-            label: Text(
-              _tabController.index == 0 ? 'Add Chapter' : 'Add Deliverable',
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
+            tooltip: _tabController.index == 0 ? 'Add Chapter' : 'Add Deliverable',
+            child: const Icon(Icons.add, size: 22),
           ),
         );
       },
@@ -259,31 +240,30 @@ class _CourseDetailViewState extends State<CourseDetailView>
     if (sortedChapters.isEmpty) {
       return Center(
         child: Padding(
-          padding: const EdgeInsets.all(32),
+          padding: const EdgeInsets.all(28),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.checklist_rounded, size: 48, color: AppTheme.subtleText),
-              const SizedBox(height: 16),
+              const Icon(Icons.checklist_outlined, size: 40, color: AppTheme.subtleText),
+              const SizedBox(height: 12),
               const Text(
-                'No chapters added yet',
+                'No chapters added',
                 style: TextStyle(
                   color: AppTheme.alabaster,
-                  fontSize: 16,
+                  fontSize: 15,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               const Text(
-                'Add chapters to track syllabus completion and calculate your progress.',
+                'Add chapters to calculate course progress.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: AppTheme.mutedText, fontSize: 13),
+                style: TextStyle(color: AppTheme.mutedText, fontSize: 12),
               ),
-              const SizedBox(height: 20),
-              ElevatedButton.icon(
+              const SizedBox(height: 16),
+              OutlinedButton(
                 onPressed: () => _showAddChapterDialog(course),
-                icon: const Icon(Icons.add, size: 18),
-                label: const Text('Add First Chapter'),
+                child: const Text('Add Chapter'),
               ),
             ],
           ),
@@ -292,7 +272,7 @@ class _CourseDetailViewState extends State<CourseDetailView>
     }
 
     return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 90),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 80),
       itemCount: sortedChapters.length,
       itemBuilder: (context, index) {
         final chapter = sortedChapters[index];
@@ -319,31 +299,30 @@ class _CourseDetailViewState extends State<CourseDetailView>
     if (sortedTasks.isEmpty) {
       return Center(
         child: Padding(
-          padding: const EdgeInsets.all(32),
+          padding: const EdgeInsets.all(28),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.event_note_outlined, size: 48, color: AppTheme.subtleText),
-              const SizedBox(height: 16),
+              const Icon(Icons.calendar_today_outlined, size: 40, color: AppTheme.subtleText),
+              const SizedBox(height: 12),
               const Text(
                 'No deliverables scheduled',
                 style: TextStyle(
                   color: AppTheme.alabaster,
-                  fontSize: 16,
+                  fontSize: 15,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               const Text(
-                'Add assignments, quizzes, midterms, and final exams with due date countdowns.',
+                'Track assignments, quizzes, and exams with countdowns.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: AppTheme.mutedText, fontSize: 13),
+                style: TextStyle(color: AppTheme.mutedText, fontSize: 12),
               ),
-              const SizedBox(height: 20),
-              ElevatedButton.icon(
+              const SizedBox(height: 16),
+              OutlinedButton(
                 onPressed: () => _showAddTaskDialog(course),
-                icon: const Icon(Icons.add, size: 18),
-                label: const Text('Add Deliverable'),
+                child: const Text('Add Deliverable'),
               ),
             ],
           ),
@@ -352,7 +331,7 @@ class _CourseDetailViewState extends State<CourseDetailView>
     }
 
     return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 90),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 80),
       itemCount: sortedTasks.length,
       itemBuilder: (context, index) {
         final task = sortedTasks[index];
