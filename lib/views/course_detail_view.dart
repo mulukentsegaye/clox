@@ -282,36 +282,17 @@ class _CourseDetailViewState extends State<CourseDetailView>
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
       children: [
-        // Action row
+        // Section header
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                '// SYLLABUS_CHECKLIST',
-                style: AppTheme.monoStyle(
-                  color: AppTheme.subtleText,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.5,
-                ),
-              ),
-              GestureDetector(
-                onTap: () => _showAddChapterDialog(course),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
-                  child: Text(
-                    '[ + ADD CHAPTER ]',
-                    style: AppTheme.monoStyle(
-                      color: AppTheme.emerald,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+          child: Text(
+            '// SYLLABUS_CHECKLIST',
+            style: AppTheme.monoStyle(
+              color: AppTheme.subtleText,
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.5,
+            ),
           ),
         ),
         ...sortedChapters.map((chapter) {
@@ -373,36 +354,17 @@ class _CourseDetailViewState extends State<CourseDetailView>
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
       children: [
-        // Action row
+        // Section header
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                '// DEADLINE_TELEMETRY',
-                style: AppTheme.monoStyle(
-                  color: AppTheme.subtleText,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.5,
-                ),
-              ),
-              GestureDetector(
-                onTap: () => _showAddTaskDialog(course),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
-                  child: Text(
-                    '[ + ADD TARGET ]',
-                    style: AppTheme.monoStyle(
-                      color: AppTheme.emerald,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+          child: Text(
+            '// DEADLINE_TELEMETRY',
+            style: AppTheme.monoStyle(
+              color: AppTheme.subtleText,
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.5,
+            ),
           ),
         ),
         ...sortedTasks.map((task) {

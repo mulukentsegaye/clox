@@ -256,47 +256,15 @@ class _DashboardViewState extends State<DashboardView> {
                           ),
                           const SizedBox(height: 20),
 
-                          // Section Command Row
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                '// ENROLLED COURSES [${courses.length}]',
-                                style: AppTheme.monoStyle(
-                                  color: AppTheme.subtleText,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: 0.5,
-                                ),
-                              ),
-                              PressableScale(
-                                onTap: _showAddCourseDialog,
-                                pressedScale: 0.94,
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                  decoration: BoxDecoration(
-                                    color: AppTheme.emeraldSurface,
-                                    borderRadius: BorderRadius.circular(4),
-                                    border: Border.all(color: AppTheme.emeraldBorder),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const Icon(Icons.add, size: 12, color: AppTheme.emerald),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        'ADD COURSE',
-                                        style: AppTheme.monoStyle(
-                                          color: AppTheme.emerald,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
+                          // Section Header
+                          Text(
+                            '// ENROLLED COURSES [${courses.length}]',
+                            style: AppTheme.monoStyle(
+                              color: AppTheme.subtleText,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.5,
+                            ),
                           ),
                         ],
                       ),
