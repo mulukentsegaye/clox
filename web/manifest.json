@@ -1,6 +1,6 @@
 {
-    "name": "s_tracker",
-    "short_name": "s_tracker",
+    "name": "clox",
+    "short_name": "clox",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

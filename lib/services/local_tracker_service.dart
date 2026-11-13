@@ -8,7 +8,8 @@ import '../models/task_model.dart';
 import 'tracker_repository.dart';
 
 class LocalTrackerService implements TrackerRepository {
-  static const String _storageKey = 's_tracker_user_courses_v1';
+  static const String _storageKey = 'clox_user_courses_v1';
+  static const String _legacyStorageKey = 's_tracker_user_courses_v1';
   final List<CourseModel> _courses = [];
   bool _initialized = false;
 
@@ -19,7 +20,17 @@ class LocalTrackerService implements TrackerRepository {
 
     try {
       final prefs = await SharedPreferences.getInstance();
-      final rawJson = prefs.getString(_storageKey);
+      String? rawJson = prefs.getString(_storageKey);
+
+      // Seamless migration: check legacy storage key if new clox key is not yet populated
+      if ((rawJson == null || rawJson.trim().isEmpty) && prefs.containsKey(_legacyStorageKey)) {
+        final legacyJson = prefs.getString(_legacyStorageKey);
+        if (legacyJson != null && legacyJson.trim().isNotEmpty) {
+          rawJson = legacyJson;
+          // Store under new key immediately so future reads hit clox key
+          await prefs.setString(_storageKey, rawJson);
+        }
+      }
 
       if (rawJson != null && rawJson.trim().isNotEmpty) {
         final List<dynamic> decoded = jsonDecode(rawJson);
@@ -43,7 +54,9 @@ class LocalTrackerService implements TrackerRepository {
     try {
       final prefs = await SharedPreferences.getInstance();
       final jsonString = jsonEncode(_courses.map((c) => c.toJson()).toList());
+      // Save to primary key and maintain legacy key for absolute safety & zero data loss
       await prefs.setString(_storageKey, jsonString);
+      await prefs.setString(_legacyStorageKey, jsonString);
     } catch (e) {
       debugPrint('⚠️ LocalTrackerService: error persisting data: $e');
     }

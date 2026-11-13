@@ -1,4 +1,4 @@
-name: s_tracker
+name: clox
 description: "A minimal, high-tech local Student Academics Tracker app."
 publish_to: 'none'
 

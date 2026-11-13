@@ -1,4 +1,4 @@
-# S-Tracker
+# Clox
 
 A minimal, high-tech Student Academics Tracker app built with Flutter. Operates 100% offline with zero cloud dependencies.
 

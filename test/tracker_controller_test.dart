@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:s_tracker/models/task_model.dart';
-import 'package:s_tracker/services/local_tracker_service.dart';
-import 'package:s_tracker/state/tracker_controller.dart';
+import 'package:clox/models/task_model.dart';
+import 'package:clox/services/local_tracker_service.dart';
+import 'package:clox/state/tracker_controller.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

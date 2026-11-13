@@ -1,7 +1,8 @@
+import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:s_tracker/models/task_model.dart';
-import 'package:s_tracker/services/local_tracker_service.dart';
+import 'package:clox/models/task_model.dart';
+import 'package:clox/services/local_tracker_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -117,11 +118,54 @@ void main() {
 
     test('Handles corrupted SharedPreferences data gracefully without crashing', () async {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('s_tracker_user_courses_v1', 'INVALID_JSON_CORRUPTED');
+      await prefs.setString('clox_user_courses_v1', 'INVALID_JSON_CORRUPTED');
 
       final service = LocalTrackerService();
       final courses = await service.getCoursesWithDetails();
       expect(courses.isEmpty, isTrue);
+    });
+
+    test('Migrates existing data from legacy s_tracker key to clox key seamlessly', () async {
+      final prefs = await SharedPreferences.getInstance();
+      final legacyData = [
+        {
+          'id': 'c-legacy-1',
+          'name': 'Existing Physics',
+          'code': 'PHYS 101',
+          'color_hex': '#00E599',
+          'created_at': DateTime.now().toIso8601String(),
+          'chapters': [
+            {
+              'id': 'ch-1',
+              'course_id': 'c-legacy-1',
+              'title': 'Mechanics',
+              'chapter_number': 1,
+              'is_completed': true,
+              'created_at': DateTime.now().toIso8601String(),
+            }
+          ],
+          'tasks': [],
+        }
+      ];
+      await prefs.setString('s_tracker_user_courses_v1', jsonEncode(legacyData));
+
+      // Brand new service instance loading without existing clox key
+      final service = LocalTrackerService();
+      final courses = await service.getCoursesWithDetails();
+
+      expect(courses.length, 1);
+      expect(courses.first.name, 'Existing Physics');
+      expect(courses.first.chapters.first.title, 'Mechanics');
+      expect(courses.first.chapters.first.isCompleted, isTrue);
+
+      // Verify that it migrated to the clox key
+      expect(prefs.containsKey('clox_user_courses_v1'), isTrue);
+      expect(prefs.getString('clox_user_courses_v1'), contains('Existing Physics'));
+
+      // Verify that persisting updates both keys
+      await service.addChapter(courseId: 'c-legacy-1', title: 'Thermodynamics', chapterNumber: 2);
+      expect(prefs.getString('clox_user_courses_v1'), contains('Thermodynamics'));
+      expect(prefs.getString('s_tracker_user_courses_v1'), contains('Thermodynamics'));
     });
   });
 }

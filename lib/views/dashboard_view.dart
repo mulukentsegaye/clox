@@ -168,7 +168,7 @@ class _DashboardViewState extends State<DashboardView> {
                                       ),
                                       const SizedBox(width: 6),
                                       Text(
-                                        'SYS_TRACKER // v2.6',
+                                        'SYS_CLOX // v2.6',
                                         style: AppTheme.monoStyle(
                                           color: AppTheme.emerald,
                                           fontSize: 10,

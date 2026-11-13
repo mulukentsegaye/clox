@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:s_tracker/core/utils/date_formatter.dart';
-import 'package:s_tracker/models/course_model.dart';
-import 'package:s_tracker/models/chapter_model.dart';
-import 'package:s_tracker/models/task_model.dart';
-import 'package:s_tracker/services/local_tracker_service.dart';
-import 'package:s_tracker/state/tracker_controller.dart';
-import 'package:s_tracker/main.dart';
+import 'package:clox/core/utils/date_formatter.dart';
+import 'package:clox/models/course_model.dart';
+import 'package:clox/models/chapter_model.dart';
+import 'package:clox/models/task_model.dart';
+import 'package:clox/services/local_tracker_service.dart';
+import 'package:clox/state/tracker_controller.dart';
+import 'package:clox/main.dart';
 
 void main() {
   setUp(() {
@@ -93,7 +93,7 @@ void main() {
     await tester.pumpWidget(STrackerApp(controller: controller));
     await tester.pumpAndSettle();
 
-    expect(find.text('SYS_TRACKER // v2.6'), findsOneWidget);
+    expect(find.text('SYS_CLOX // v2.6'), findsOneWidget);
     expect(find.text('ACADEMICS'), findsOneWidget);
     expect(find.text('// NO_MODULES_INITIALIZED'), findsOneWidget);
     expect(find.text('[ + INITIALIZE MODULE ]'), findsOneWidget);
