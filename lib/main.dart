@@ -14,10 +14,34 @@ void main() async {
   runApp(STrackerApp(controller: controller));
 }
 
-class STrackerApp extends StatelessWidget {
+class STrackerApp extends StatefulWidget {
   final TrackerController controller;
 
   const STrackerApp({super.key, required this.controller});
+
+  @override
+  State<STrackerApp> createState() => _STrackerAppState();
+}
+
+class _STrackerAppState extends State<STrackerApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed || state == AppLifecycleState.paused) {
+      widget.controller.syncWidget();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +50,7 @@ class STrackerApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       themeMode: ThemeMode.dark,
       theme: AppTheme.darkTheme,
-      home: DashboardView(controller: controller),
+      home: DashboardView(controller: widget.controller),
     );
   }
 }

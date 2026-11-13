@@ -124,6 +124,115 @@ class _DashboardViewState extends State<DashboardView> {
     );
   }
 
+  void _showWidgetInfo() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 32,
+                height: 2,
+                color: AppTheme.border,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                const Icon(
+                  Icons.widgets_outlined,
+                  color: AppTheme.emerald,
+                  size: 20,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  'Home Screen Widget',
+                  style: AppTheme.displayStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Add the Clox widget to your Android home screen to view your most urgent upcoming deliverables and countdowns at a glance without opening the app.',
+              style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 13, height: 1.5),
+            ),
+            const SizedBox(height: 14),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppTheme.surfaceElevated,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: AppTheme.border),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'HOW TO PIN TO HOME SCREEN:',
+                    style: AppTheme.monoStyle(
+                      color: AppTheme.emerald,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text('1. Go to your phone\'s Home Screen.', style: AppTheme.bodyStyle(fontSize: 12, color: AppTheme.alabaster)),
+                  const SizedBox(height: 4),
+                  Text('2. Touch & hold any empty space on the screen.', style: AppTheme.bodyStyle(fontSize: 12, color: AppTheme.alabaster)),
+                  const SizedBox(height: 4),
+                  Text('3. Tap "Widgets" and find "Clox".', style: AppTheme.bodyStyle(fontSize: 12, color: AppTheme.alabaster)),
+                  const SizedBox(height: 4),
+                  Text('4. Drag "Upcoming Deliverables" to your screen.', style: AppTheme.bodyStyle(fontSize: 12, color: AppTheme.alabaster)),
+                ],
+              ),
+            ),
+            const SizedBox(height: 18),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppTheme.emerald,
+                      side: const BorderSide(color: AppTheme.emerald),
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                    ),
+                    icon: const Icon(Icons.sync_rounded, size: 16),
+                    label: const Text('Sync Now'),
+                    onPressed: () async {
+                      final messenger = ScaffoldMessenger.of(context);
+                      final navigator = Navigator.of(ctx);
+                      await widget.controller.syncWidget();
+                      navigator.pop();
+                      messenger.showSnackBar(
+                        const SnackBar(
+                          content: Text('Widget data synchronized!'),
+                          duration: Duration(seconds: 2),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () => Navigator.of(ctx).pop(),
+                    child: const Text('Done'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -189,33 +298,65 @@ class _DashboardViewState extends State<DashboardView> {
                                   ),
                                 ],
                               ),
-                              // Offline Local Storage Pill
-                              PressableScale(
-                                onTap: _showStorageInfo,
-                                pressedScale: 0.94,
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-                                  decoration: BoxDecoration(
-                                    color: AppTheme.surfaceElevated,
-                                    borderRadius: BorderRadius.circular(4),
-                                    border: Border.all(color: AppTheme.border),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const Icon(Icons.offline_pin_outlined, size: 12, color: AppTheme.emerald),
-                                      const SizedBox(width: 5),
-                                      Text(
-                                        'Offline',
-                                        style: AppTheme.bodyStyle(
-                                          color: AppTheme.emerald,
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.w600,
-                                        ),
+                              // Widget & Offline Quick Access Pills
+                              Row(
+                                children: [
+                                  PressableScale(
+                                    onTap: _showWidgetInfo,
+                                    pressedScale: 0.94,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                                      decoration: BoxDecoration(
+                                        color: AppTheme.surfaceElevated,
+                                        borderRadius: BorderRadius.circular(4),
+                                        border: Border.all(color: AppTheme.border),
                                       ),
-                                    ],
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const Icon(Icons.widgets_outlined, size: 12, color: AppTheme.emerald),
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            'Widget',
+                                            style: AppTheme.bodyStyle(
+                                              color: AppTheme.emerald,
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                                   ),
-                                ),
+                                  const SizedBox(width: 6),
+                                  PressableScale(
+                                    onTap: _showStorageInfo,
+                                    pressedScale: 0.94,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                                      decoration: BoxDecoration(
+                                        color: AppTheme.surfaceElevated,
+                                        borderRadius: BorderRadius.circular(4),
+                                        border: Border.all(color: AppTheme.border),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const Icon(Icons.offline_pin_outlined, size: 12, color: AppTheme.emerald),
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            'Offline',
+                                            style: AppTheme.bodyStyle(
+                                              color: AppTheme.emerald,
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),

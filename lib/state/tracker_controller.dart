@@ -3,6 +3,7 @@ import '../models/chapter_model.dart';
 import '../models/course_model.dart';
 import '../models/task_model.dart';
 import '../services/tracker_repository.dart';
+import '../services/widget_sync_service.dart';
 
 class TrackerController extends ChangeNotifier {
   final TrackerRepository repository;
@@ -50,6 +51,16 @@ class TrackerController extends ChangeNotifier {
     }
   }
 
+  /// Synchronize uncompleted deliverables with the native Android widget
+  void _syncWidget() {
+    WidgetSyncService.syncUpcomingTasks(_courses);
+  }
+
+  /// Manually force a widget synchronization
+  Future<void> syncWidget() async {
+    await WidgetSyncService.syncUpcomingTasks(_courses);
+  }
+
   /// Initial load or manual refresh
   Future<void> loadCourses() async {
     _isLoading = true;
@@ -63,6 +74,7 @@ class TrackerController extends ChangeNotifier {
     } finally {
       _isLoading = false;
       notifyListeners();
+      _syncWidget();
     }
   }
 
@@ -82,6 +94,7 @@ class TrackerController extends ChangeNotifier {
       );
       _courses.insert(0, newCourse);
       notifyListeners();
+      _syncWidget();
       return newCourse;
     } catch (e) {
       _errorMessage = 'Could not create course: $e';
@@ -95,6 +108,7 @@ class TrackerController extends ChangeNotifier {
     final original = List<CourseModel>.from(_courses);
     _courses.removeWhere((c) => c.id == courseId);
     notifyListeners();
+    _syncWidget();
 
     try {
       await repository.deleteCourse(courseId);
@@ -102,6 +116,7 @@ class TrackerController extends ChangeNotifier {
       _courses = original;
       _errorMessage = 'Failed to delete course: $e';
       notifyListeners();
+      _syncWidget();
     }
   }
 
@@ -229,6 +244,7 @@ class TrackerController extends ChangeNotifier {
         final updatedTasks = List<TaskModel>.from(_courses[index].tasks)..add(task);
         _courses[index] = _courses[index].copyWith(tasks: updatedTasks);
         notifyListeners();
+        _syncWidget();
       }
     } catch (e) {
       _errorMessage = 'Failed to add deliverable: $e';
@@ -254,6 +270,7 @@ class TrackerController extends ChangeNotifier {
     updatedTasks[tIndex] = updatedTasks[tIndex].copyWith(isCompleted: isCompleted);
     _courses[cIndex] = course.copyWith(tasks: updatedTasks);
     notifyListeners();
+    _syncWidget();
 
     try {
       await repository.toggleTaskCompletion(
@@ -266,6 +283,7 @@ class TrackerController extends ChangeNotifier {
       _courses[cIndex] = course.copyWith(tasks: updatedTasks);
       _errorMessage = 'Failed to update deliverable: $e';
       notifyListeners();
+      _syncWidget();
     }
   }
 
@@ -279,6 +297,7 @@ class TrackerController extends ChangeNotifier {
     final updated = course.tasks.where((t) => t.id != taskId).toList();
     _courses[cIndex] = course.copyWith(tasks: updated);
     notifyListeners();
+    _syncWidget();
 
     try {
       await repository.deleteTask(taskId);
@@ -286,6 +305,7 @@ class TrackerController extends ChangeNotifier {
       _courses[cIndex] = course.copyWith(tasks: original);
       _errorMessage = 'Failed to delete task: $e';
       notifyListeners();
+      _syncWidget();
     }
   }
 }
