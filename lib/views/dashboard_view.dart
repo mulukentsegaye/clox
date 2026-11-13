@@ -3,6 +3,7 @@ import '../core/theme.dart';
 import '../models/course_model.dart';
 import '../state/tracker_controller.dart';
 import 'course_detail_view.dart';
+import 'settings_view.dart';
 import 'widgets/add_course_dialog.dart';
 import 'widgets/course_card.dart';
 import 'widgets/pressable_scale.dart';
@@ -21,7 +22,11 @@ class _DashboardViewState extends State<DashboardView> {
     final result = await showModalBottomSheet<Map<String, dynamic>>(
       context: context,
       isScrollControlled: true,
-      builder: (ctx) => const AddCourseDialog(),
+      builder: (ctx) => AddCourseDialog(
+        initialChapters: widget.controller.defaultChapters > 0
+            ? widget.controller.defaultChapters
+            : 6,
+      ),
     );
 
     if (result != null) {
@@ -238,10 +243,11 @@ class _DashboardViewState extends State<DashboardView> {
     return ListenableBuilder(
       listenable: widget.controller,
       builder: (context, _) {
-        final courses = widget.controller.courses;
+        final courses = widget.controller.sortedCourses;
         final isLoading = widget.controller.isLoading;
         final totalUrgent = widget.controller.totalUrgentTasks;
         final avgProgress = widget.controller.averageProgress;
+        final isCompact = widget.controller.compactView;
 
         return Scaffold(
           body: SafeArea(
@@ -298,65 +304,29 @@ class _DashboardViewState extends State<DashboardView> {
                                   ),
                                 ],
                               ),
-                              // Widget & Offline Quick Access Pills
-                              Row(
-                                children: [
-                                  PressableScale(
-                                    onTap: _showWidgetInfo,
-                                    pressedScale: 0.94,
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                                      decoration: BoxDecoration(
-                                        color: AppTheme.surfaceElevated,
-                                        borderRadius: BorderRadius.circular(4),
-                                        border: Border.all(color: AppTheme.border),
-                                      ),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          const Icon(Icons.widgets_outlined, size: 12, color: AppTheme.emerald),
-                                          const SizedBox(width: 4),
-                                          Text(
-                                            'Widget',
-                                            style: AppTheme.bodyStyle(
-                                              color: AppTheme.emerald,
-                                              fontSize: 11,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
+                              // Hamburger Menu Button (opens Settings)
+                              PressableScale(
+                                onTap: () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (ctx) => SettingsView(controller: widget.controller),
                                     ),
+                                  );
+                                },
+                                pressedScale: 0.92,
+                                child: Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                    color: AppTheme.surfaceElevated,
+                                    borderRadius: BorderRadius.circular(6),
+                                    border: Border.all(color: AppTheme.border),
                                   ),
-                                  const SizedBox(width: 6),
-                                  PressableScale(
-                                    onTap: _showStorageInfo,
-                                    pressedScale: 0.94,
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                                      decoration: BoxDecoration(
-                                        color: AppTheme.surfaceElevated,
-                                        borderRadius: BorderRadius.circular(4),
-                                        border: Border.all(color: AppTheme.border),
-                                      ),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          const Icon(Icons.offline_pin_outlined, size: 12, color: AppTheme.emerald),
-                                          const SizedBox(width: 4),
-                                          Text(
-                                            'Offline',
-                                            style: AppTheme.bodyStyle(
-                                              color: AppTheme.emerald,
-                                              fontSize: 11,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
+                                  child: const Icon(
+                                    Icons.menu_rounded,
+                                    size: 20,
+                                    color: AppTheme.alabaster,
                                   ),
-                                ],
+                                ),
                               ),
                             ],
                           ),
@@ -466,6 +436,7 @@ class _DashboardViewState extends State<DashboardView> {
                             final course = courses[index];
                             return CourseCard(
                               course: course,
+                              isCompact: isCompact,
                               onTap: () {
                                 Navigator.of(context).push(
                                   MaterialPageRoute(

@@ -1,14 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/chapter_model.dart';
 import '../models/course_model.dart';
 import '../models/task_model.dart';
 import '../services/tracker_repository.dart';
 import '../services/widget_sync_service.dart';
 
+enum CourseSortOption {
+  created('Created Date (Default)', Icons.history_rounded),
+  progressDesc('Highest Progress', Icons.trending_up_rounded),
+  progressAsc('Lowest Progress', Icons.trending_down_rounded),
+  name('Alphabetical (A - Z)', Icons.sort_by_alpha_rounded),
+  nextDue('Urgent Deadline First', Icons.alarm_outlined);
+
+  final String label;
+  final IconData icon;
+  const CourseSortOption(this.label, this.icon);
+}
+
 class TrackerController extends ChangeNotifier {
   final TrackerRepository repository;
 
+  CourseSortOption _sortOption = CourseSortOption.created;
+  int _urgencyDays = 3;
+  bool _compactView = false;
+  int _defaultChapters = 0;
+
   TrackerController({required this.repository}) {
+    _loadPreferences();
     loadCourses();
   }
 
@@ -20,16 +39,52 @@ class TrackerController extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
+  CourseSortOption get sortOption => _sortOption;
+  int get urgencyDays => _urgencyDays;
+  bool get compactView => _compactView;
+  int get defaultChapters => _defaultChapters;
+
+  /// Courses sorted according to the active sort option
+  List<CourseModel> get sortedCourses {
+    final list = List<CourseModel>.from(_courses);
+    switch (_sortOption) {
+      case CourseSortOption.created:
+        return list;
+      case CourseSortOption.progressDesc:
+        list.sort((a, b) => b.progressPercentage.compareTo(a.progressPercentage));
+        return list;
+      case CourseSortOption.progressAsc:
+        list.sort((a, b) => a.progressPercentage.compareTo(b.progressPercentage));
+        return list;
+      case CourseSortOption.name:
+        list.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+        return list;
+      case CourseSortOption.nextDue:
+        list.sort((a, b) {
+          final tA = a.nextTaskDue;
+          final tB = b.nextTaskDue;
+          if (tA == null && tB == null) return 0;
+          if (tA == null) return 1;
+          if (tB == null) return -1;
+          return tA.dueDate.compareTo(tB.dueDate);
+        });
+        return list;
+    }
+  }
+
   /// Total count of active courses
   int get totalCourses => _courses.length;
 
-  /// Count of incomplete tasks due soon (within 3 days) across all enrolled courses
+  /// Count of incomplete tasks due soon (within custom urgency threshold) across all enrolled courses
   int get totalUrgentTasks {
     int count = 0;
     for (final c in _courses) {
       for (final t in c.tasks) {
-        if (!t.isCompleted && t.isUrgent) {
-          count++;
+        if (!t.isCompleted) {
+          final days = t.daysLeft;
+          if (days >= 0 && days <= _urgencyDays) {
+            count++;
+          }
         }
       }
     }
@@ -307,5 +362,78 @@ class TrackerController extends ChangeNotifier {
       notifyListeners();
       _syncWidget();
     }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Preferences & Settings Management
+  // ---------------------------------------------------------------------------
+
+  Future<void> _loadPreferences() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final sortIdx = prefs.getInt('clox_pref_sort_order');
+      if (sortIdx != null && sortIdx >= 0 && sortIdx < CourseSortOption.values.length) {
+        _sortOption = CourseSortOption.values[sortIdx];
+      }
+      _urgencyDays = prefs.getInt('clox_pref_urgency_days') ?? 3;
+      _compactView = prefs.getBool('clox_pref_compact_view') ?? false;
+      _defaultChapters = prefs.getInt('clox_pref_default_chapters') ?? 0;
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  Future<void> setSortOption(CourseSortOption option) async {
+    _sortOption = option;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt('clox_pref_sort_order', option.index);
+    } catch (_) {}
+  }
+
+  Future<void> setUrgencyDays(int days) async {
+    _urgencyDays = days;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt('clox_pref_urgency_days', days);
+    } catch (_) {}
+  }
+
+  Future<void> setCompactView(bool enabled) async {
+    _compactView = enabled;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('clox_pref_compact_view', enabled);
+    } catch (_) {}
+  }
+
+  Future<void> setDefaultChapters(int count) async {
+    _defaultChapters = count;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt('clox_pref_default_chapters', count);
+    } catch (_) {}
+  }
+
+  // ---------------------------------------------------------------------------
+  // Backup, Restore & Data Management
+  // ---------------------------------------------------------------------------
+
+  Future<String> exportBackupJson() async {
+    return await repository.exportBackupJson();
+  }
+
+  Future<int> importBackupJson(String jsonString, {bool replaceAll = false}) async {
+    final count = await repository.importBackupJson(jsonString, replaceAll: replaceAll);
+    await loadCourses();
+    return count;
+  }
+
+  Future<void> clearAllData() async {
+    await repository.clearAllData();
+    await loadCourses();
   }
 }

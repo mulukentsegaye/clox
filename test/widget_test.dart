@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:clox/core/utils/date_formatter.dart';
@@ -97,5 +98,16 @@ void main() {
     expect(find.text('Courses'), findsOneWidget);
     expect(find.text('No courses yet'), findsOneWidget);
     expect(find.text('Add Course'), findsWidgets);
+    expect(find.text('Offline'), findsNothing);
+    expect(find.byIcon(Icons.menu_rounded), findsOneWidget);
+
+    // Tap the hamburger menu button to navigate to Settings
+    await tester.tap(find.byIcon(Icons.menu_rounded));
+    await tester.pumpAndSettle();
+
+    expect(find.text('SETTINGS'), findsOneWidget);
+    expect(find.text('ACADEMIC & DEADLINES'), findsOneWidget);
+    expect(find.text('LOCAL DATA & BACKUP'), findsOneWidget);
+    expect(find.text('Export Backup (JSON)'), findsOneWidget);
   });
 }

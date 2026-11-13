@@ -56,4 +56,13 @@ abstract class TrackerRepository {
 
   /// Deletes a deliverable task
   Future<void> deleteTask(String taskId);
+
+  /// Exports all data as a formatted JSON backup string
+  Future<String> exportBackupJson();
+
+  /// Imports data from a JSON backup string. If [replaceAll] is true, existing data is overwritten.
+  Future<int> importBackupJson(String jsonString, {bool replaceAll = false});
+
+  /// Wipes all local courses, chapters, and tasks
+  Future<void> clearAllData();
 }

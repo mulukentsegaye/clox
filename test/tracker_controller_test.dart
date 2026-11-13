@@ -94,5 +94,54 @@ void main() {
       await controller3.loadCourses();
       expect(controller3.getCourse(course.id)?.tasks.isEmpty, isTrue);
     });
+
+    test('Settings preferences persist and apply correctly', () async {
+      final repository = LocalTrackerService();
+      final controller = TrackerController(repository: repository);
+      await controller.loadCourses();
+
+      // Test default values
+      expect(controller.sortOption, CourseSortOption.created);
+      expect(controller.urgencyDays, 3);
+      expect(controller.compactView, false);
+      expect(controller.defaultChapters, 0);
+
+      // Change preferences
+      await controller.setSortOption(CourseSortOption.name);
+      await controller.setUrgencyDays(5);
+      await controller.setCompactView(true);
+      await controller.setDefaultChapters(8);
+
+      expect(controller.sortOption, CourseSortOption.name);
+      expect(controller.urgencyDays, 5);
+      expect(controller.compactView, true);
+      expect(controller.defaultChapters, 8);
+
+      // Add two courses with different names
+      await controller.addCourse(name: 'Zoo Analytics');
+      await controller.addCourse(name: 'Algorithms');
+
+      // Sorted alphabetically
+      expect(controller.sortedCourses.first.name, 'Algorithms');
+      expect(controller.sortedCourses.last.name, 'Zoo Analytics');
+
+      // Sort by progress
+      await controller.setSortOption(CourseSortOption.progressDesc);
+      expect(controller.sortOption, CourseSortOption.progressDesc);
+
+      // Test backup export and import
+      final backup = await controller.exportBackupJson();
+      expect(backup.contains('Algorithms'), isTrue);
+      expect(backup.contains('Zoo Analytics'), isTrue);
+
+      // Wipe data
+      await controller.clearAllData();
+      expect(controller.courses.isEmpty, isTrue);
+
+      // Restore from backup
+      final importedCount = await controller.importBackupJson(backup);
+      expect(importedCount, 2);
+      expect(controller.courses.length, 2);
+    });
   });
 }

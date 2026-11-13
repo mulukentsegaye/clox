@@ -272,4 +272,51 @@ class LocalTrackerService implements TrackerRepository {
       }
     }
   }
+
+  @override
+  Future<String> exportBackupJson() async {
+    await _ensureInitialized();
+    final list = _courses.map((c) => c.toJson()).toList();
+    return const JsonEncoder.withIndent('  ').convert(list);
+  }
+
+  @override
+  Future<int> importBackupJson(String jsonString, {bool replaceAll = false}) async {
+    await _ensureInitialized();
+    final dynamic decoded = jsonDecode(jsonString);
+    if (decoded is! List) {
+      throw const FormatException('Expected a JSON array of courses.');
+    }
+
+    final List<CourseModel> imported = [];
+    for (final item in decoded) {
+      if (item is Map<String, dynamic>) {
+        imported.add(CourseModel.fromJson(item));
+      }
+    }
+
+    if (replaceAll) {
+      _courses.clear();
+      _courses.addAll(imported);
+    } else {
+      for (final inc in imported) {
+        final existingIdx = _courses.indexWhere((c) => c.id == inc.id);
+        if (existingIdx != -1) {
+          _courses[existingIdx] = inc;
+        } else {
+          _courses.add(inc);
+        }
+      }
+    }
+
+    await _persist();
+    return imported.length;
+  }
+
+  @override
+  Future<void> clearAllData() async {
+    await _ensureInitialized();
+    _courses.clear();
+    await _persist();
+  }
 }

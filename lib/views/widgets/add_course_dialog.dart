@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import '../../core/theme.dart';
 
 class AddCourseDialog extends StatefulWidget {
-  const AddCourseDialog({super.key});
+  final int initialChapters;
+  const AddCourseDialog({super.key, this.initialChapters = 6});
 
   @override
   State<AddCourseDialog> createState() => _AddCourseDialogState();
@@ -12,7 +13,13 @@ class _AddCourseDialogState extends State<AddCourseDialog> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _codeController = TextEditingController();
-  final _chaptersCountController = TextEditingController(text: '6');
+  late final TextEditingController _chaptersCountController;
+
+  @override
+  void initState() {
+    super.initState();
+    _chaptersCountController = TextEditingController(text: widget.initialChapters.toString());
+  }
 
   @override
   void dispose() {
