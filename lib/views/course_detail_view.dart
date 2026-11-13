@@ -97,8 +97,8 @@ class _CourseDetailViewState extends State<CourseDetailView>
             appBar: AppBar(),
             body: Center(
               child: Text(
-                '// ERR: MODULE_NOT_FOUND',
-                style: AppTheme.monoStyle(color: AppTheme.mutedText),
+                'Course not found',
+                style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 14),
               ),
             ),
           );
@@ -112,7 +112,7 @@ class _CourseDetailViewState extends State<CourseDetailView>
             title: Text(
               course.name,
               overflow: TextOverflow.ellipsis,
-              style: AppTheme.monoStyle(fontSize: 14, fontWeight: FontWeight.w700),
+              style: AppTheme.displayStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
             actions: [
               if (course.code != null && course.code!.trim().isNotEmpty)
@@ -120,17 +120,17 @@ class _CourseDetailViewState extends State<CourseDetailView>
                   padding: const EdgeInsets.only(right: 16),
                   child: Center(
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
                         color: AppTheme.surfaceElevated,
                         borderRadius: BorderRadius.circular(4),
                         border: Border.all(color: AppTheme.border),
                       ),
                       child: Text(
-                        '[ ${course.code!.toUpperCase()} ]',
+                        course.code!.toUpperCase(),
                         style: AppTheme.monoStyle(
                           color: AppTheme.emerald,
-                          fontSize: 10,
+                          fontSize: 11,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.5,
                         ),
@@ -142,10 +142,10 @@ class _CourseDetailViewState extends State<CourseDetailView>
           ),
           body: Column(
             children: [
-              // Technical Header Telemetry Strip
+              // Header Summary Card
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 decoration: const BoxDecoration(
                   color: AppTheme.surface,
                   border: Border(
@@ -160,12 +160,12 @@ class _CourseDetailViewState extends State<CourseDetailView>
                       children: [
                         Flexible(
                           child: Text(
-                            'SYLLABUS // ${course.completedChapters} OF ${course.totalChapters} RESOLVED',
+                            '${course.completedChapters} of ${course.totalChapters} chapters completed',
                             overflow: TextOverflow.ellipsis,
-                            style: AppTheme.monoStyle(
+                            style: AppTheme.bodyStyle(
                               color: AppTheme.mutedText,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ),
@@ -182,10 +182,10 @@ class _CourseDetailViewState extends State<CourseDetailView>
                     ),
                     const SizedBox(height: 8),
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(1),
+                      borderRadius: BorderRadius.circular(2),
                       child: LinearProgressIndicator(
                         value: course.progressRatio,
-                        minHeight: 3,
+                        minHeight: 4,
                         backgroundColor: AppTheme.surfaceElevated,
                         valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.emerald),
                       ),
@@ -194,9 +194,9 @@ class _CourseDetailViewState extends State<CourseDetailView>
                 ),
               ),
 
-              // Technical Cyber Tab Bar
+              // Tabs
               Container(
-                height: 40,
+                height: 42,
                 decoration: const BoxDecoration(
                   color: AppTheme.darkBg,
                   border: Border(
@@ -206,8 +206,8 @@ class _CourseDetailViewState extends State<CourseDetailView>
                 child: TabBar(
                   controller: _tabController,
                   tabs: [
-                    Tab(text: '01_CHAPTERS [${course.totalChapters}]'),
-                    Tab(text: '02_DELIVERABLES [${course.tasks.length}]'),
+                    Tab(text: 'Chapters (${course.totalChapters})'),
+                    Tab(text: 'Tasks (${course.tasks.length})'),
                   ],
                 ),
               ),
@@ -234,7 +234,7 @@ class _CourseDetailViewState extends State<CourseDetailView>
                   _showAddTaskDialog(course);
                 }
               },
-              tooltip: isChaptersTab ? 'ADD CHAPTER' : 'ADD DELIVERABLE',
+              tooltip: isChaptersTab ? 'Add Chapter' : 'Add Task',
               child: Icon(isChaptersTab ? Icons.add : Icons.add_task, size: 20),
             ),
           ),
@@ -253,25 +253,25 @@ class _CourseDetailViewState extends State<CourseDetailView>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.playlist_add_check, size: 36, color: AppTheme.subtleText),
+              const Icon(Icons.playlist_add_check_outlined, size: 40, color: AppTheme.subtleText),
               const SizedBox(height: 12),
               Text(
-                '// NO_CHAPTERS_ENROLLED',
-                style: AppTheme.monoStyle(
-                  fontSize: 13,
+                'No chapters yet',
+                style: AppTheme.displayStyle(
+                  fontSize: 15,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 6),
               Text(
-                'Append syllabus chapters to dynamically track module completion.',
+                'Add chapters to track your study progress through the course syllabus.',
                 textAlign: TextAlign.center,
-                style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 12),
+                style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 13),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 18),
               OutlinedButton(
                 onPressed: () => _showAddChapterDialog(course),
-                child: Text('[ + APPEND CHAPTER ]', style: AppTheme.monoStyle(fontSize: 11)),
+                child: const Text('Add Chapter'),
               ),
             ],
           ),
@@ -280,18 +280,17 @@ class _CourseDetailViewState extends State<CourseDetailView>
     }
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 80),
       children: [
         // Section header
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: Text(
-            '// SYLLABUS_CHECKLIST',
-            style: AppTheme.monoStyle(
-              color: AppTheme.subtleText,
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.5,
+            'Chapters',
+            style: AppTheme.bodyStyle(
+              color: AppTheme.mutedText,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ),
@@ -325,25 +324,25 @@ class _CourseDetailViewState extends State<CourseDetailView>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.radar, size: 36, color: AppTheme.subtleText),
+              const Icon(Icons.event_note_outlined, size: 40, color: AppTheme.subtleText),
               const SizedBox(height: 12),
               Text(
-                '// NO_DEADLINES_SCHEDULED',
-                style: AppTheme.monoStyle(
-                  fontSize: 13,
+                'No tasks yet',
+                style: AppTheme.displayStyle(
+                  fontSize: 15,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 6),
               Text(
-                'Schedule assignments, quizzes, and exams with countdown telemetry.',
+                'Add upcoming assignments, quizzes, and exams to stay on schedule.',
                 textAlign: TextAlign.center,
-                style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 12),
+                style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 13),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 18),
               OutlinedButton(
                 onPressed: () => _showAddTaskDialog(course),
-                child: Text('[ + SCHEDULE TARGET ]', style: AppTheme.monoStyle(fontSize: 11)),
+                child: const Text('Add Task'),
               ),
             ],
           ),
@@ -352,18 +351,17 @@ class _CourseDetailViewState extends State<CourseDetailView>
     }
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 80),
       children: [
         // Section header
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: Text(
-            '// DEADLINE_TELEMETRY',
-            style: AppTheme.monoStyle(
-              color: AppTheme.subtleText,
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.5,
+            'Tasks & Deadlines',
+            style: AppTheme.bodyStyle(
+              color: AppTheme.mutedText,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ),

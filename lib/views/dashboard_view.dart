@@ -43,17 +43,17 @@ class _DashboardViewState extends State<DashboardView> {
           side: const BorderSide(color: AppTheme.border),
         ),
         title: Text(
-          '// TERMINATE_MODULE',
-          style: AppTheme.monoStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppTheme.errorRed),
+          'Delete Course',
+          style: AppTheme.displayStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppTheme.errorRed),
         ),
         content: Text(
-          'Purge module "${course.name}"? Associated syllabus chapters and deadline telemetries will be erased.',
+          'Are you sure you want to delete "${course.name}"? All associated chapters and tasks will be removed.',
           style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: Text('[ CANCEL ]', style: AppTheme.monoStyle(color: AppTheme.mutedText, fontSize: 12)),
+            child: const Text('Cancel'),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -65,7 +65,7 @@ class _DashboardViewState extends State<DashboardView> {
               Navigator.of(ctx).pop();
               widget.controller.deleteCourse(course.id);
             },
-            child: Text('[ PURGE ]', style: AppTheme.monoStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+            child: const Text('Delete'),
           ),
         ],
       ),
@@ -99,23 +99,23 @@ class _DashboardViewState extends State<DashboardView> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  '// STORAGE: 100%_LOCAL_DEVICE',
-                  style: AppTheme.monoStyle(fontSize: 13, fontWeight: FontWeight.w800),
+                  'Saved on Device',
+                  style: AppTheme.displayStyle(fontSize: 16, fontWeight: FontWeight.w700),
                 ),
               ],
             ),
             const SizedBox(height: 12),
             Text(
-              'All academic courses, study chapter checklists, and deadline count-downs are saved directly to your device storage. 100% offline, private, and local with zero cloud dependencies.',
-              style: AppTheme.monoStyle(color: AppTheme.mutedText, fontSize: 11, height: 1.5),
+              'All your courses, chapters, and tasks are stored locally on your device. The app is completely private and works offline without internet or account sign-in.',
+              style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 13, height: 1.5),
             ),
             const SizedBox(height: 18),
             SizedBox(
               width: double.infinity,
-              height: 40,
+              height: 42,
               child: ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
-                child: Text('[ ACKNOWLEDGE ]', style: AppTheme.monoStyle(fontSize: 12, fontWeight: FontWeight.w800)),
+                child: const Text('Done'),
               ),
             ),
           ],
@@ -142,14 +142,14 @@ class _DashboardViewState extends State<DashboardView> {
               onRefresh: () => widget.controller.loadCourses(),
               child: CustomScrollView(
                 slivers: [
-                  // High-Tech Header & Telemetry Strip
+                  // Header & Telemetry Strip
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Terminal Status Header
+                          // App Title Header
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -168,7 +168,7 @@ class _DashboardViewState extends State<DashboardView> {
                                       ),
                                       const SizedBox(width: 6),
                                       Text(
-                                        'SYS_CLOX // v2.6',
+                                        'STUDENT TRACKER',
                                         style: AppTheme.monoStyle(
                                           color: AppTheme.emerald,
                                           fontSize: 10,
@@ -180,9 +180,9 @@ class _DashboardViewState extends State<DashboardView> {
                                   ),
                                   const SizedBox(height: 3),
                                   Text(
-                                    'ACADEMICS',
+                                    'Courses',
                                     style: AppTheme.displayStyle(
-                                      fontSize: 22,
+                                      fontSize: 24,
                                       fontWeight: FontWeight.w800,
                                       letterSpacing: -0.5,
                                     ),
@@ -194,7 +194,7 @@ class _DashboardViewState extends State<DashboardView> {
                                 onTap: _showStorageInfo,
                                 pressedScale: 0.94,
                                 child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                                   decoration: BoxDecoration(
                                     color: AppTheme.surfaceElevated,
                                     borderRadius: BorderRadius.circular(4),
@@ -203,12 +203,14 @@ class _DashboardViewState extends State<DashboardView> {
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
+                                      const Icon(Icons.offline_pin_outlined, size: 12, color: AppTheme.emerald),
+                                      const SizedBox(width: 5),
                                       Text(
-                                        '[LOCAL: SECURE]',
-                                        style: AppTheme.monoStyle(
+                                        'Offline',
+                                        style: AppTheme.bodyStyle(
                                           color: AppTheme.emerald,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w700,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w600,
                                         ),
                                       ),
                                     ],
@@ -219,7 +221,7 @@ class _DashboardViewState extends State<DashboardView> {
                           ),
                           const SizedBox(height: 18),
 
-                          // Technical Telemetry HUD
+                          // Summary Stats HUD
                           Container(
                             decoration: BoxDecoration(
                               color: AppTheme.surface,
@@ -231,14 +233,14 @@ class _DashboardViewState extends State<DashboardView> {
                               children: [
                                 Expanded(
                                   child: _buildTelemetryBlock(
-                                    tag: 'MODULES',
-                                    value: courses.length.toString().padLeft(2, '0'),
+                                    tag: 'COURSES',
+                                    value: courses.length.toString(),
                                   ),
                                 ),
                                 Container(width: 1, height: 32, color: AppTheme.border),
                                 Expanded(
                                   child: _buildTelemetryBlock(
-                                    tag: 'AVG_PROGRESS',
+                                    tag: 'AVG PROGRESS',
                                     value: '${avgProgress.toStringAsFixed(0)}%',
                                     valueColor: AppTheme.emerald,
                                   ),
@@ -246,8 +248,8 @@ class _DashboardViewState extends State<DashboardView> {
                                 Container(width: 1, height: 32, color: AppTheme.border),
                                 Expanded(
                                   child: _buildTelemetryBlock(
-                                    tag: 'URGENT_TASKS',
-                                    value: totalUrgent.toString().padLeft(2, '0'),
+                                    tag: 'DUE SOON',
+                                    value: totalUrgent.toString(),
                                     valueColor: totalUrgent > 0 ? AppTheme.emerald : AppTheme.alabaster,
                                   ),
                                 ),
@@ -258,12 +260,11 @@ class _DashboardViewState extends State<DashboardView> {
 
                           // Section Header
                           Text(
-                            '// ENROLLED COURSES [${courses.length}]',
-                            style: AppTheme.monoStyle(
-                              color: AppTheme.subtleText,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.5,
+                            'My Courses (${courses.length})',
+                            style: AppTheme.bodyStyle(
+                              color: AppTheme.mutedText,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ],
@@ -271,7 +272,7 @@ class _DashboardViewState extends State<DashboardView> {
                     ),
                   ),
 
-                  // Module Feed or Empty HUD
+                  // Course List or Empty State
                   if (isLoading && courses.isEmpty)
                     const SliverFillRemaining(
                       child: Center(
@@ -290,25 +291,25 @@ class _DashboardViewState extends State<DashboardView> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(Icons.memory, size: 36, color: AppTheme.subtleText),
+                              const Icon(Icons.school_outlined, size: 40, color: AppTheme.subtleText),
                               const SizedBox(height: 12),
                               Text(
-                                '// NO_MODULES_INITIALIZED',
-                                style: AppTheme.monoStyle(
-                                  fontSize: 13,
+                                'No courses yet',
+                                style: AppTheme.displayStyle(
+                                  fontSize: 16,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                'Initialize your first academic subject module to begin tracking.',
+                                'Add your courses to start tracking chapters and deadlines.',
                                 textAlign: TextAlign.center,
-                                style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 12),
+                                style: AppTheme.bodyStyle(color: AppTheme.mutedText, fontSize: 13),
                               ),
-                              const SizedBox(height: 16),
+                              const SizedBox(height: 18),
                               OutlinedButton(
                                 onPressed: _showAddCourseDialog,
-                                child: Text('[ + INITIALIZE MODULE ]', style: AppTheme.monoStyle(fontSize: 11)),
+                                child: const Text('Add Course'),
                               ),
                             ],
                           ),
@@ -349,8 +350,8 @@ class _DashboardViewState extends State<DashboardView> {
             pressedScale: 0.90,
             child: FloatingActionButton(
               onPressed: _showAddCourseDialog,
-              tooltip: 'INITIALIZE MODULE',
-              child: const Icon(Icons.add, size: 20),
+              tooltip: 'Add Course',
+              child: const Icon(Icons.add, size: 22),
             ),
           ),
         );

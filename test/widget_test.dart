@@ -38,11 +38,11 @@ void main() {
     final fourDaysLater = today.add(const Duration(days: 4));
     final twoDaysAgo = today.subtract(const Duration(days: 2));
 
-    expect(DateFormatter.getCountdownLabel(today), 'DUE TODAY');
-    expect(DateFormatter.getCountdownLabel(tomorrow), 'T-1 DAY');
-    expect(DateFormatter.getCountdownLabel(fourDaysLater), 'T-4 DAYS');
-    expect(DateFormatter.getCountdownLabel(twoDaysAgo), 'OVERDUE +2D');
-    expect(DateFormatter.getCountdownLabel(tomorrow, isCompleted: true), 'DONE');
+    expect(DateFormatter.getCountdownLabel(today), 'Due today');
+    expect(DateFormatter.getCountdownLabel(tomorrow), '1 day left');
+    expect(DateFormatter.getCountdownLabel(fourDaysLater), '4 days left');
+    expect(DateFormatter.getCountdownLabel(twoDaysAgo), '2 days overdue');
+    expect(DateFormatter.getCountdownLabel(tomorrow, isCompleted: true), 'Completed');
   });
 
   test('LocalTrackerService starts completely empty with no demo data', () async {
@@ -93,9 +93,9 @@ void main() {
     await tester.pumpWidget(STrackerApp(controller: controller));
     await tester.pumpAndSettle();
 
-    expect(find.text('SYS_CLOX // v2.6'), findsOneWidget);
-    expect(find.text('ACADEMICS'), findsOneWidget);
-    expect(find.text('// NO_MODULES_INITIALIZED'), findsOneWidget);
-    expect(find.text('[ + INITIALIZE MODULE ]'), findsOneWidget);
+    expect(find.text('STUDENT TRACKER'), findsOneWidget);
+    expect(find.text('Courses'), findsOneWidget);
+    expect(find.text('No courses yet'), findsOneWidget);
+    expect(find.text('Add Course'), findsWidgets);
   });
 }

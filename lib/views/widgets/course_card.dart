@@ -37,23 +37,23 @@ class CourseCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Top Technical Meta Row
+              // Top Meta Row (Code & Menu)
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   if (course.code != null && course.code!.trim().isNotEmpty)
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
                         color: AppTheme.surfaceElevated,
                         borderRadius: BorderRadius.circular(4),
                         border: Border.all(color: AppTheme.borderSubtle),
                       ),
                       child: Text(
-                        '[ ${course.code!.toUpperCase()} ]',
+                        course.code!.toUpperCase(),
                         style: AppTheme.monoStyle(
                           color: AppTheme.emerald,
-                          fontSize: 10,
+                          fontSize: 11,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.5,
                         ),
@@ -69,7 +69,7 @@ class CourseCard extends StatelessWidget {
                         icon: const Icon(
                           Icons.more_horiz,
                           color: AppTheme.subtleText,
-                          size: 16,
+                          size: 18,
                         ),
                         color: AppTheme.surfaceElevated,
                         elevation: 0,
@@ -84,14 +84,14 @@ class CourseCard extends StatelessWidget {
                         itemBuilder: (ctx) => [
                           PopupMenuItem(
                             value: 'delete',
-                            height: 34,
+                            height: 36,
                             child: Row(
                               children: [
-                                const Icon(Icons.delete_outline, size: 14, color: AppTheme.errorRed),
+                                const Icon(Icons.delete_outline, size: 16, color: AppTheme.errorRed),
                                 const SizedBox(width: 8),
                                 Text(
-                                  '// PURGE_MODULE',
-                                  style: AppTheme.monoStyle(color: AppTheme.errorRed, fontSize: 11, fontWeight: FontWeight.w700),
+                                  'Delete Course',
+                                  style: AppTheme.bodyStyle(color: AppTheme.errorRed, fontSize: 13, fontWeight: FontWeight.w600),
                                 ),
                               ],
                             ),
@@ -103,31 +103,31 @@ class CourseCard extends StatelessWidget {
               ),
               const SizedBox(height: 8),
 
-              // Module Title
+              // Course Name
               Text(
                 course.name,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.displayStyle(
-                  fontSize: 16,
+                  fontSize: 17,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.2,
                 ),
               ),
               const SizedBox(height: 14),
 
-              // Progress Telemetry Row
+              // Progress Text Row
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Flexible(
                     child: Text(
-                      'PROGRESS // ${course.completedChapters} OF ${course.totalChapters} CH',
+                      '${course.completedChapters} of ${course.totalChapters} chapters',
                       overflow: TextOverflow.ellipsis,
-                      style: AppTheme.monoStyle(
+                      style: AppTheme.bodyStyle(
                         color: AppTheme.mutedText,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),
@@ -144,20 +144,20 @@ class CourseCard extends StatelessWidget {
               ),
               const SizedBox(height: 6),
 
-              // Precision Technical Progress Line
+              // Progress Bar
               ClipRRect(
-                borderRadius: BorderRadius.circular(1),
+                borderRadius: BorderRadius.circular(2),
                 child: LinearProgressIndicator(
                   value: course.progressRatio,
-                  minHeight: 3,
+                  minHeight: 4,
                   backgroundColor: AppTheme.surfaceElevated,
                   valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.emerald),
                 ),
               ),
               const SizedBox(height: 12),
 
-              // Next Target Section
-              _buildTargetSection(nextTask),
+              // Next Task Section
+              _buildNextTaskSection(nextTask),
             ],
           ),
         ),
@@ -165,7 +165,7 @@ class CourseCard extends StatelessWidget {
     );
   }
 
-  Widget _buildTargetSection(TaskModel? task) {
+  Widget _buildNextTaskSection(TaskModel? task) {
     if (task == null) {
       return Container(
         width: double.infinity,
@@ -177,16 +177,16 @@ class CourseCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            const Icon(Icons.check_circle_outline, size: 12, color: AppTheme.subtleText),
+            const Icon(Icons.check_circle_outline, size: 14, color: AppTheme.subtleText),
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                '> ALL DELIVERABLES RESOLVED',
+                'No upcoming tasks',
                 overflow: TextOverflow.ellipsis,
-                style: AppTheme.monoStyle(
+                style: AppTheme.bodyStyle(
                   color: AppTheme.subtleText,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ),
@@ -211,7 +211,7 @@ class CourseCard extends StatelessWidget {
         children: [
           Icon(
             Icons.chevron_right,
-            size: 14,
+            size: 16,
             color: isUrgent ? AppTheme.emerald : AppTheme.mutedText,
           ),
           const SizedBox(width: 4),
@@ -228,7 +228,7 @@ class CourseCard extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
             decoration: BoxDecoration(
               color: AppTheme.surface,
               borderRadius: BorderRadius.circular(3),
@@ -238,10 +238,10 @@ class CourseCard extends StatelessWidget {
             ),
             child: Text(
               task.countdownLabel,
-              style: AppTheme.monoStyle(
+              style: AppTheme.bodyStyle(
                 color: isUrgent ? AppTheme.emerald : AppTheme.mutedText,
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),

@@ -6,7 +6,7 @@ enum DeliverableType {
   quiz('quiz', 'Quiz', Icons.help_outline_rounded),
   midExam('mid_exam', 'Midterm Exam', Icons.school_outlined),
   finalExam('final_exam', 'Final Exam', Icons.workspace_premium_outlined),
-  other('other', 'Deliverable', Icons.task_alt_rounded);
+  other('other', 'Other', Icons.task_alt_rounded);
 
   final String dbValue;
   final String label;

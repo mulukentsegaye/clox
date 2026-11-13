@@ -18,7 +18,6 @@ class ChapterTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDone = chapter.isCompleted;
-    final chFormatted = chapter.chapterNumber.toString().padLeft(2, '0');
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -35,18 +34,18 @@ class ChapterTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
         pressedScale: 0.985,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           child: Row(
             children: [
-              // High-Tech Cyber Checkbox
+              // Checkbox
               AnimatedContainer(
                 duration: const Duration(milliseconds: 140),
                 curve: Curves.easeOutCubic,
-                width: 18,
-                height: 18,
+                width: 20,
+                height: 20,
                 decoration: BoxDecoration(
                   color: isDone ? AppTheme.emerald : Colors.transparent,
-                  borderRadius: BorderRadius.circular(3),
+                  borderRadius: BorderRadius.circular(4),
                   border: Border.all(
                     color: isDone ? AppTheme.emerald : AppTheme.subtleText,
                     width: 1.5,
@@ -55,28 +54,27 @@ class ChapterTile extends StatelessWidget {
                 child: isDone
                     ? const Icon(
                         Icons.check,
-                        size: 13,
+                        size: 14,
                         color: AppTheme.darkBg,
                       )
                     : null,
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
 
-              // Technical Tag (CH_01)
+              // Chapter Number Badge
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
                   color: AppTheme.surfaceElevated,
-                  borderRadius: BorderRadius.circular(3),
+                  borderRadius: BorderRadius.circular(4),
                   border: Border.all(color: AppTheme.borderSubtle),
                 ),
                 child: Text(
-                  'CH_$chFormatted',
+                  'Ch ${chapter.chapterNumber}',
                   style: AppTheme.monoStyle(
                     color: isDone ? AppTheme.subtleText : AppTheme.emerald,
-                    fontSize: 10,
+                    fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 0.5,
                   ),
                 ),
               ),
@@ -91,7 +89,7 @@ class ChapterTile extends StatelessWidget {
                   style: AppTheme.bodyStyle(
                     color: isDone ? AppTheme.mutedText : AppTheme.alabaster,
                     fontSize: 13,
-                    fontWeight: isDone ? FontWeight.w400 : FontWeight.w600,
+                    fontWeight: isDone ? FontWeight.w400 : FontWeight.w500,
                   ).copyWith(
                     decoration: isDone ? TextDecoration.lineThrough : null,
                     decorationColor: AppTheme.subtleText,
@@ -101,12 +99,12 @@ class ChapterTile extends StatelessWidget {
 
               // Delete Button
               SizedBox(
-                width: 26,
-                height: 26,
+                width: 28,
+                height: 28,
                 child: IconButton(
                   icon: const Icon(
                     Icons.close,
-                    size: 14,
+                    size: 16,
                     color: AppTheme.subtleText,
                   ),
                   padding: EdgeInsets.zero,

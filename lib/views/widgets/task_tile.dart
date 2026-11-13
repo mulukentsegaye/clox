@@ -44,17 +44,17 @@ class TaskTile extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Technical Checkbox
+              // Checkbox
               Padding(
                 padding: const EdgeInsets.only(top: 2),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 140),
                   curve: Curves.easeOutCubic,
-                  width: 18,
-                  height: 18,
+                  width: 20,
+                  height: 20,
                   decoration: BoxDecoration(
                     color: isDone ? AppTheme.emerald : Colors.transparent,
-                    borderRadius: BorderRadius.circular(3),
+                    borderRadius: BorderRadius.circular(4),
                     border: Border.all(
                       color: isDone ? AppTheme.emerald : AppTheme.subtleText,
                       width: 1.5,
@@ -63,7 +63,7 @@ class TaskTile extends StatelessWidget {
                   child: isDone
                       ? const Icon(
                           Icons.check,
-                          size: 13,
+                          size: 14,
                           color: AppTheme.darkBg,
                         )
                       : null,
@@ -71,49 +71,48 @@ class TaskTile extends StatelessWidget {
               ),
               const SizedBox(width: 12),
 
-              // Target Details
+              // Task Details
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Meta row
+                    // Type & Date Row
                     Row(
                       children: [
                         Text(
-                          '[ ${task.type.label.toUpperCase()} ]',
-                          style: AppTheme.monoStyle(
+                          task.type.label,
+                          style: AppTheme.bodyStyle(
                             color: isDone
                                 ? AppTheme.subtleText
                                 : isUrgent
                                     ? AppTheme.emerald
                                     : AppTheme.mutedText,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.5,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            '// ${task.formattedDate}',
+                            '•  ${task.formattedDate}',
                             overflow: TextOverflow.ellipsis,
-                            style: AppTheme.monoStyle(
+                            style: AppTheme.bodyStyle(
                               color: AppTheme.subtleText,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w500,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 5),
+                    const SizedBox(height: 4),
 
-                    // Deliverable Title
+                    // Title
                     Text(
                       task.title,
                       style: AppTheme.bodyStyle(
                         color: isDone ? AppTheme.mutedText : AppTheme.alabaster,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ).copyWith(
                         decoration: isDone ? TextDecoration.lineThrough : null,
@@ -122,20 +121,20 @@ class TaskTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
 
-                    // Countdown Telemetry Badge
+                    // Countdown Badge
                     _buildCountdownBadge(isDone, isUrgent, isOverdue),
                   ],
                 ),
               ),
 
-              // Delete Action
+              // Delete Button
               SizedBox(
-                width: 26,
-                height: 26,
+                width: 28,
+                height: 28,
                 child: IconButton(
                   icon: const Icon(
                     Icons.close,
-                    size: 14,
+                    size: 16,
                     color: AppTheme.subtleText,
                   ),
                   padding: EdgeInsets.zero,
@@ -174,18 +173,18 @@ class TaskTile extends StatelessWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(3),
+        borderRadius: BorderRadius.circular(4),
         border: Border.all(color: borderColor, width: 1),
       ),
       child: Text(
         task.countdownLabel,
-        style: AppTheme.monoStyle(
+        style: AppTheme.bodyStyle(
           color: textColor,
-          fontSize: 10,
-          fontWeight: isUrgent && !isDone ? FontWeight.w800 : FontWeight.w600,
+          fontSize: 11,
+          fontWeight: isUrgent && !isDone ? FontWeight.w700 : FontWeight.w500,
         ),
       ),
     );

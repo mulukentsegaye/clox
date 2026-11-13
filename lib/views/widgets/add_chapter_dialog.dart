@@ -77,45 +77,44 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                _isBatchMode ? '// BATCH_APPEND' : '// APPEND_CHAPTER',
-                style: AppTheme.monoStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
-                  color: AppTheme.emerald,
+                _isBatchMode ? 'Add Multiple Chapters' : 'Add Chapter',
+                style: AppTheme.displayStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               GestureDetector(
                 onTap: () => setState(() => _isBatchMode = !_isBatchMode),
                 child: Text(
-                  _isBatchMode ? '[ SINGLE_MODE ]' : '[ BATCH_MODE ]',
+                  _isBatchMode ? 'Single chapter' : 'Add multiple',
                   style: AppTheme.monoStyle(
                     color: AppTheme.emerald,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
 
           if (!_isBatchMode) ...[
             TextFormField(
               controller: _titleController,
               autofocus: true,
-              style: AppTheme.monoStyle(fontSize: 12),
+              style: AppTheme.bodyStyle(fontSize: 13),
               decoration: const InputDecoration(
-                labelText: 'CHAPTER_TITLE',
+                labelText: 'Chapter Title',
                 hintText: 'e.g. Memory Management',
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             TextFormField(
               controller: _numberController,
               keyboardType: TextInputType.number,
-              style: AppTheme.monoStyle(fontSize: 12),
+              style: AppTheme.bodyStyle(fontSize: 13),
               decoration: const InputDecoration(
-                labelText: 'CHAPTER_INDEX',
+                labelText: 'Chapter Number',
               ),
             ),
           ] else ...[
@@ -123,25 +122,22 @@ class _AddChapterDialogState extends State<AddChapterDialog> {
               controller: _batchCountController,
               keyboardType: TextInputType.number,
               autofocus: true,
-              style: AppTheme.monoStyle(fontSize: 12),
+              style: AppTheme.bodyStyle(fontSize: 13),
               decoration: InputDecoration(
-                labelText: 'TOTAL_CHAPTERS_TO_APPEND',
-                helperText: 'Appends CH_${widget.nextChapterNumber} .. CH_${widget.nextChapterNumber + (int.tryParse(_batchCountController.text) ?? 3) - 1}',
-                helperStyle: AppTheme.monoStyle(color: AppTheme.subtleText, fontSize: 10),
+                labelText: 'Number of Chapters',
+                helperText: 'Creates Chapter ${widget.nextChapterNumber} to Chapter ${widget.nextChapterNumber + (int.tryParse(_batchCountController.text) ?? 3) - 1}',
+                helperStyle: AppTheme.bodyStyle(color: AppTheme.subtleText, fontSize: 11),
               ),
             ),
           ],
-          const SizedBox(height: 20),
+          const SizedBox(height: 22),
 
           SizedBox(
             width: double.infinity,
-            height: 42,
+            height: 44,
             child: ElevatedButton(
               onPressed: _submit,
-              child: Text(
-                _isBatchMode ? '[ BATCH APPEND ]' : '[ APPEND CHAPTER ]',
-                style: AppTheme.monoStyle(fontSize: 12, fontWeight: FontWeight.w800),
-              ),
+              child: Text(_isBatchMode ? 'Add Chapters' : 'Add Chapter'),
             ),
           ),
         ],

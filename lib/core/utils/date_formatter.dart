@@ -1,15 +1,15 @@
 import 'package:intl/intl.dart';
 
 class DateFormatter {
-  static final DateFormat _readableFormat = DateFormat('yyyy.MM.dd');
-  static final DateFormat _shortFormat = DateFormat('MM.dd');
+  static final DateFormat _readableFormat = DateFormat('MMM d, yyyy');
+  static final DateFormat _shortFormat = DateFormat('MMM d');
 
-  /// Formats date to a high-tech ISO-style string like '2026.11.14'.
+  /// Formats date to a clean, human-readable string like 'Nov 14, 2026'.
   static String formatReadable(DateTime date) {
     return _readableFormat.format(date.toLocal());
   }
 
-  /// Formats date short like '11.14'.
+  /// Formats date short like 'Nov 14'.
   static String formatShort(DateTime date) {
     return _shortFormat.format(date.toLocal());
   }
@@ -22,22 +22,22 @@ class DateFormatter {
     return target.difference(today).inDays;
   }
 
-  /// Clean, high-tech countdown label (e.g. 'DUE TODAY', 'T-1 DAY', 'T-4 DAYS', 'OVERDUE +2D', 'DONE').
+  /// Clean, natural, and simple countdown label (e.g. 'Due today', '1 day left', '4 days left', '2 days overdue', 'Completed').
   static String getCountdownLabel(DateTime dueDate, {bool isCompleted = false}) {
-    if (isCompleted) return 'DONE';
+    if (isCompleted) return 'Completed';
 
     final days = getDaysDifference(dueDate);
 
     if (days < -1) {
-      return 'OVERDUE +${-days}D';
+      return '${-days} days overdue';
     } else if (days == -1) {
-      return 'OVERDUE +1D';
+      return '1 day overdue';
     } else if (days == 0) {
-      return 'DUE TODAY';
+      return 'Due today';
     } else if (days == 1) {
-      return 'T-1 DAY';
+      return '1 day left';
     } else {
-      return 'T-$days DAYS';
+      return '$days days left';
     }
   }
 
